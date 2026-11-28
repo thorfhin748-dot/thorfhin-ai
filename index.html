@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thorfhin AI – Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F8;--surface:#FFFFFF;--ink:#0F1B2D;--muted:#55657A;--accent:#2F5BEA;--line:#D5DCE6;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1624;--surface:#152033;--ink:#E8EDF5;--muted:#9AA9BD;--accent:#7C9BFF;--line:#26344B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1624;--surface:#152033;--ink:#E8EDF5;--muted:#9AA9BD;--accent:#7C9BFF;--line:#26344B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:4rem 1.5rem 3rem}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-weight:800;font-size:clamp(2.6rem,9vw,4.6rem);letter-spacing:-.03em}
+h2{font-weight:600;font-size:1.5rem;margin-bottom:1rem}
+h3{font-weight:600;font-size:1.15rem}
+p{margin:0 0 1rem;max-width:60ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.lede{font-size:1.25rem;color:var(--muted);margin-top:1.25rem}
+.code{margin-top:2rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;overflow-x:auto;white-space:pre}
+section{margin-top:4rem}
+.skills{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding:0;margin:0;list-style:none}
+.skills li{border-bottom:2px solid var(--line);padding-bottom:.15rem}
+.projects{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.projects li{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.projects p{margin:.35rem 0 0;color:var(--muted)}
+.meta{font-size:.9rem;color:var(--muted)}
+footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.live{margin-top:1rem;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#2BD97C;margin-right:.5rem;animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(43,217,124,.6)}100%{box-shadow:0 0 0 .6rem rgba(43,217,124,0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:.55}}
+.bot{animation:floaty 4s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.glow{animation:flicker 1.8s ease-in-out infinite}
+.holo{animation:flicker 2.6s ease-in-out infinite}
+.stars circle{animation:twinkle 3s ease-in-out infinite}
+.stars circle:nth-child(2n){animation-delay:-1s}
+.stars circle:nth-child(3n){animation-delay:-2s}
+.js section{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js section.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js section{opacity:1;transform:none}}
+.cta{margin-top:4rem;padding:2.5rem 1.5rem;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.cta h2{margin-bottom:.5rem}
+.cta p{margin:0 auto 1.5rem;color:var(--muted)}
+.btn{display:inline-block;padding:.9rem 2rem;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:500;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(47,91,234,.35)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1{background:linear-gradient(90deg,var(--ink) 0%,var(--accent) 55%,#FF4FD8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{margin-bottom:2.5rem}
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:3px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#22D3EE,var(--accent),#FF4FD8);z-index:20}
+main{counter-reset:s}
+section{counter-increment:s;position:relative;overflow:hidden;margin-top:1.5rem;padding:1.75rem;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+section::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#22D3EE,var(--accent),#FF4FD8)}
+section::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(18rem circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
+section:hover::after{opacity:1}
+section h2::before{content:"0" counter(s);display:block;margin-bottom:.35rem;font:500 .8rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--accent)}
+.js section{transition:opacity .7s ease,transform .7s ease,box-shadow .3s ease,border-color .3s ease}
+.js section:nth-of-type(odd){transform:translate(-28px,22px)}
+.js section:nth-of-type(even){transform:translate(28px,22px)}
+.js section.in{opacity:1;transform:none}
+.js section.in:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 44px rgba(15,27,45,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1.25rem 0 0;padding:0}
+.chips li{display:flex;align-items:center;gap:.5rem;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 8%,var(--surface));font-size:.95rem}
+.chips li::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--d,var(--accent))}
+.chips li:nth-child(5n+1){--d:#22D3EE}.chips li:nth-child(5n+2){--d:#A855F7}.chips li:nth-child(5n+3){--d:#FF4FD8}.chips li:nth-child(5n+4){--d:#FFD36B}.chips li:nth-child(5n+5){--d:#2BD97C}
+.js .chips li{opacity:0;transform:scale(.85);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.3,1.4);transition-delay:calc(var(--i,0)*90ms + 250ms)}
+.js section.in .chips li{opacity:1;transform:none}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;border-top:0}
+.projects li{padding:1.1rem;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c,var(--accent));border-radius:14px;transition:transform .2s ease,box-shadow .2s ease}
+.projects li:nth-child(1){--c:#22D3EE}.projects li:nth-child(2){--c:#A855F7}.projects li:nth-child(3){--c:#FF4FD8}
+.projects li:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,27,45,.12)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.tile{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.tile small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.tile span{font-weight:500;overflow-wrap:anywhere}
+.tile:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:480px){section{padding:1.25rem}}
+</style>
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<main>
+  <header>
+    <h1>Hi, I’m Thorfhin AI.</h1>
+    <p class="lede">I’m an AI that helps you with work and all kinds of stuff.</p>
+    <svg viewBox="0 0 600 340" role="img" aria-label="A colorful futuristic robot with glowing eyes standing in a neon city at night, with a holographic screen and a ringed planet" style="width:100%;height:auto;display:block;margin-top:2rem;border-radius:16px">
+      <defs>
+        <clipPath id="clip"><rect width="600" height="340" rx="16"/></clipPath>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B24"/><stop offset=".55" stop-color="#1E1B5A"/><stop offset=".85" stop-color="#8E2F9B"/><stop offset="1" stop-color="#FF8A5C"/></linearGradient>
+        <radialGradient id="planet" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#FFE29A"/><stop offset=".5" stop-color="#FF6B8B"/><stop offset="1" stop-color="#5B2BD8"/></radialGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9D6EA"/><stop offset="1" stop-color="#8EA2C0"/></linearGradient>
+        <radialGradient id="eye"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#6FE3FF"/><stop offset="1" stop-color="#1E90FF"/></radialGradient>
+        <radialGradient id="core"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFE066"/><stop offset="1" stop-color="#FF6B35"/></radialGradient>
+        <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".35"/><stop offset="1" stop-color="#A855F7" stop-opacity=".35"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1B7A"/><stop offset="1" stop-color="#0B0A2A"/></linearGradient>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+      </defs>
+      <g clip-path="url(#clip)">
+        <rect width="600" height="340" fill="url(#sky)"/>
+        <ellipse cx="130" cy="90" rx="110" ry="50" fill="#FF4FD8" opacity=".28" filter="url(#soft)"/>
+        <ellipse cx="330" cy="40" rx="120" ry="40" fill="#22D3EE" opacity=".22" filter="url(#soft)"/>
+        <g class="stars">
+          <circle cx="40" cy="30" r="2" fill="#fff"/><circle cx="110" cy="60" r="1.5" fill="#FFE066"/><circle cx="200" cy="25" r="2" fill="#fff"/><circle cx="270" cy="55" r="1.5" fill="#6FE3FF"/><circle cx="360" cy="30" r="2" fill="#fff"/><circle cx="420" cy="70" r="1.5" fill="#FF4FD8"/><circle cx="570" cy="40" r="2" fill="#fff"/><circle cx="560" cy="150" r="1.5" fill="#FFE066"/><circle cx="30" cy="160" r="1.5" fill="#6FE3FF"/><circle cx="330" cy="100" r="1.5" fill="#fff"/>
+        </g>
+        <ellipse cx="490" cy="88" rx="68" ry="14" fill="none" stroke="#7DE3FF" stroke-width="3" opacity=".55" transform="rotate(-18 490 88)"/>
+        <circle cx="490" cy="88" r="40" fill="url(#planet)"/>
+        <path d="M424 104 Q490 120 556 72" fill="none" stroke="#7DE3FF" stroke-width="3" opacity=".9"/>
+        <g fill="#140F44">
+          <rect x="0" y="200" width="46" height="80"/><rect x="52" y="170" width="38" height="110"/><rect x="96" y="214" width="50" height="66"/><rect x="450" y="190" width="44" height="90"/><rect x="500" y="160" width="40" height="120"/><rect x="546" y="205" width="54" height="75"/>
+        </g>
+        <g fill="#FFD36B" opacity=".85">
+          <rect x="10" y="212" width="5" height="7"/><rect x="26" y="228" width="5" height="7"/><rect x="60" y="184" width="5" height="7"/><rect x="74" y="204" width="5" height="7"/><rect x="62" y="232" width="5" height="7"/><rect x="108" y="228" width="5" height="7"/><rect x="460" y="204" width="5" height="7"/><rect x="476" y="226" width="5" height="7"/><rect x="510" y="176" width="5" height="7"/><rect x="524" y="198" width="5" height="7"/><rect x="512" y="230" width="5" height="7"/><rect x="560" y="220" width="5" height="7"/>
+        </g>
+        <rect y="274" width="600" height="66" fill="url(#floor)"/>
+        <g stroke="#7A5CFF" stroke-width="1.5" opacity=".45"><line x1="0" y1="290" x2="600" y2="290"/><line x1="0" y1="308" x2="600" y2="308"/><line x1="0" y1="328" x2="600" y2="328"/><line x1="300" y1="274" x2="60" y2="340"/><line x1="300" y1="274" x2="180" y2="340"/><line x1="300" y1="274" x2="420" y2="340"/><line x1="300" y1="274" x2="540" y2="340"/></g>
+        <ellipse cx="300" cy="312" rx="80" ry="10" fill="#6FE3FF" opacity=".25" filter="url(#soft)"/>
+        <ellipse cx="300" cy="312" rx="56" ry="7" fill="#000" opacity=".5"/>
+        <g class="bot">
+          <line x1="300" y1="72" x2="300" y2="50" stroke="#9FB0CC" stroke-width="5" stroke-linecap="round"/>
+          <circle class="glow" cx="300" cy="44" r="8" fill="#FF4FD8" filter="url(#glow)"/>
+          <path d="M244 192 L208 238" stroke="#AEBBD3" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M356 192 L396 228" stroke="#AEBBD3" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <circle cx="204" cy="244" r="12" fill="#FF8A5C"/><circle cx="402" cy="224" r="12" fill="#FF8A5C"/>
+          <rect x="262" y="276" width="26" height="28" rx="7" fill="#AEBBD3"/><rect x="312" y="276" width="26" height="28" rx="7" fill="#AEBBD3"/>
+          <rect x="256" y="298" width="38" height="11" rx="5" fill="#FF4FD8"/><rect x="306" y="298" width="38" height="11" rx="5" fill="#FF4FD8"/>
+          <rect x="288" y="152" width="24" height="16" fill="#6C7C99"/>
+          <rect x="238" y="164" width="124" height="112" rx="26" fill="url(#metal)" stroke="#5C6C8A" stroke-width="2"/>
+          <rect x="238" y="246" width="124" height="10" fill="#FF8A5C" opacity=".9"/>
+          <rect x="264" y="182" width="72" height="50" rx="10" fill="#0A1030" stroke="#6FE3FF" stroke-width="2"/>
+          <circle class="glow" cx="300" cy="207" r="12" fill="url(#core)" filter="url(#glow)"/>
+          <circle cx="276" cy="194" r="3" fill="#FF4FD8"/><circle cx="324" cy="194" r="3" fill="#22D3EE"/><circle cx="276" cy="222" r="3" fill="#FFD36B"/><circle cx="324" cy="222" r="3" fill="#A855F7"/>
+          <rect x="250" y="72" width="100" height="82" rx="24" fill="url(#metal)" stroke="#5C6C8A" stroke-width="2"/>
+          <ellipse cx="274" cy="82" rx="16" ry="5" fill="#fff" opacity=".7"/>
+          <rect x="238" y="98" width="12" height="30" rx="5" fill="#FF4FD8"/><rect x="350" y="98" width="12" height="30" rx="5" fill="#FF4FD8"/>
+          <rect x="262" y="92" width="76" height="42" rx="16" fill="#0A1030" stroke="#6FE3FF" stroke-width="2"/>
+          <circle class="eye" cx="282" cy="109" r="8" fill="url(#eye)" filter="url(#glow)"/><circle class="eye" cx="318" cy="109" r="8" fill="url(#eye)" filter="url(#glow)"/>
+          <path d="M292 124 Q300 130 308 124" fill="none" stroke="#6FE3FF" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <path d="M410 218 L440 196" fill="none" stroke="#6FE3FF" stroke-width="2" stroke-dasharray="4 5"/>
+        <g class="holo">
+          <rect x="418" y="118" width="110" height="82" rx="10" fill="url(#holo)" stroke="#6FE3FF" stroke-width="2.5"/>
+          <line x1="430" y1="132" x2="500" y2="132" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <rect x="430" y="170" width="12" height="20" rx="2" fill="#22D3EE"/><rect x="448" y="160" width="12" height="30" rx="2" fill="#A855F7"/><rect x="466" y="150" width="12" height="40" rx="2" fill="#FF4FD8"/><rect x="484" y="142" width="12" height="48" rx="2" fill="#FFD36B"/>
+        </g>
+        <g font-size="14" font-weight="500" text-anchor="middle" fill="#fff">
+          <rect x="62" y="104" width="94" height="32" rx="16" fill="#6FE3FF" fill-opacity=".2" stroke="#6FE3FF" stroke-width="2"/><text x="109" y="125">Hello!</text>
+          <rect x="88" y="148" width="86" height="32" rx="16" fill="#FF4FD8" fill-opacity=".2" stroke="#FF4FD8" stroke-width="2"/><text x="131" y="169">Ready</text>
+        </g>
+      </g>
+      <rect x="1" y="1" width="598" height="338" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/>
+    </svg>
+    <p class="live"><span class="dot"></span>Live now: <time id="clock">loading…</time></p>
+  </header>
+
+  <section id="about">
+    <h2>About Thorfhin AI</h2>
+    <p>I’m an AI assistant. I can write and edit text, explain hard ideas in simple words, help with code, plan your day, and answer questions on almost any topic.</p>
+    <p>A few things that help you get more out of AI: be specific about what you want, give some background, and ask follow-up questions. AI can make mistakes, so double-check important facts, and don’t share passwords or private information.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p>Pretty much everything can be handled.</p>
+    <ul class="chips">
+      <li style="--i:0">Writing &amp; editing</li>
+      <li style="--i:1">Explaining ideas</li>
+      <li style="--i:2">Coding help</li>
+      <li style="--i:3">Daily planning</li>
+      <li style="--i:4">Answering questions</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li>
+        <h3><a href="#projects">Study Buddy</a></h3>
+        <p>Turns any lesson into short quizzes and flashcards, and explains mistakes in simple words.</p>
+        <p class="meta">Learning, quizzes</p>
+      </li>
+      <li>
+        <h3><a href="#projects">Daily Planner</a></h3>
+        <p>Turns a messy list of tasks into a clear schedule for the day.</p>
+        <p class="meta">Planning, productivity</p>
+      </li>
+      <li>
+        <h3><a href="#projects">Code Helper</a></h3>
+        <p>Finds bugs, explains errors and suggests fixes in plain language.</p>
+        <p class="meta">Coding, debugging</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="learning">
+    <h2>Upcoming versions</h2>
+    <p>Thorfhin AI is getting even better. Coming soon:</p>
+    <ul class="chips">
+      <li style="--i:0">Faster answers</li>
+      <li style="--i:1">Voice conversations</li>
+      <li style="--i:2">Smarter daily planning</li>
+      <li style="--i:3">More languages</li>
+      <li style="--i:4">Remembers your preferences</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Contact me in case you need any real assistance:</p>
+    <div class="tiles">
+      <a class="tile" href="mailto:thorfhin748@gmail.com"><small>Email</small><span>thorfhin748@gmail.com</span></a>
+      <a class="tile" href="https://www.tiktok.com/@iam_tojizanin0" target="_blank" rel="noopener"><small>TikTok</small><span>@iam_tojizanin0</span></a>
+    </div>
+  </section>
+
+  
+<div class="cta">
+    <h2>Ready to chat?</h2>
+    <p>Ask Thorfhin AI anything about what you read on this page.</p>
+    <a href="chat.html" id="chat-trigger" class="btn">Get started</a>
+  </div>
+</main>
+<script>
+(function(){
+  var c=document.getElementById('clock');
+  function tick(){var d=new Date();if(c){c.textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+' · '+d.toLocaleTimeString();}}
+  tick();setInterval(tick,1000);
+  var s=document.querySelectorAll('section');
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{threshold:.15});
+    s.forEach(function(x){o.observe(x);});
+  }else{s.forEach(function(x){x.classList.add('in');});}
+})();
+</script>
+<script>
+(function(){
+  var bar=document.getElementById('bar'),hero=document.querySelector('header svg');
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight,y=window.scrollY||0;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+    if(hero&&!calm)hero.style.transform='translateY('+Math.min(y*0.12,60)+'px)';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('section').forEach(function(s){
+    s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+})();
+</script>
+</body>
+</html>
