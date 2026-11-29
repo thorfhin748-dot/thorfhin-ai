@@ -110,7 +110,13 @@ function addMessage(text, sender) {
   messagesEl.scrollTop = messagesEl.scrollHeight;
   return div;
 }
-
+const savedHistory = JSON.parse(localStorage.getItem("thorfhin_history")) || [];
+if (savedHistory.length > 0) {
+  history.push(...savedHistory);
+  savedHistory.forEach(item => {
+    addMessage(item.parts[0].text, item.role === "user" ? "user" : "bot");
+  });
+}
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const userText = input.value.trim();
@@ -120,6 +126,7 @@ form.addEventListener("submit", async (e) => {
   history.push({ role: "user", parts: [{ text: userText }] });
   input.value = "";
   btn.disabled = true;
+localStorage.setItem("thorfhin_history", JSON.stringify(history));
 
   const thinkingMsg = addMessage("Thinking...", "bot");
 
@@ -162,6 +169,7 @@ form.addEventListener("submit", async (e) => {
         "Sorry, I couldn't generate a response.";
     thinkingMsg.textContent = reply;
     history.push({ role: "model", parts: [{ text: reply }] });
+    localStorage.setItem("thorfhin_history", JSON.stringify(history));
   } catch (err) {
     thinkingMsg.textContent = "Error connecting to AI. Check your API key or internet connection.";
   } finally {
