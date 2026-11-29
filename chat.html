@@ -96,7 +96,84 @@ button:disabled{opacity:.5;cursor:not-allowed}
   flex-direction: column;
   min-width: 0;
 }
+.chat-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}
 
+.chat-row.active {
+  background: rgba(124, 156, 255, 0.18);
+}
+
+.chat-row.unread .chat-title-btn {
+  font-weight: 700;
+}
+
+.chat-title-btn {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-menu-btn {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.chat-menu-popover {
+  display: none;
+  position: absolute;
+  right: 6px;
+  top: 100%;
+  z-index: 50;
+  min-width: 175px;
+  background: #1a2030;
+  color: #f1f4f8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.chat-menu-popover.open {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-menu-item {
+  background: transparent;
+  color: inherit;
+  border: none;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.chat-menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
   @media (max-width: 768px) {
   .app-layout {
     flex-direction: column;
@@ -195,18 +272,114 @@ function createNewChat() {
 
 function renderSidebar() {
   chatListEl.innerHTML = "";
-  chats.forEach((chat) => {
-    const item = document.createElement("div");
-    item.className = "chat-item" + (chat.id === activeChatId ? " active" : "");
-    item.textContent = chat.title;
-    item.onclick = () => {
+  let sortedChats = [...chats];
+  sortedChats.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+  sortedChats.forEach((chat) => {
+    const row = document.createElement("div");
+    row.className = "chat-row" + (chat.id === activeChatId ? " active" : "") + (chat.unread ? " unread" : "");
+
+    const titleBtn = document.createElement("button");
+    titleBtn.type = "button";
+    titleBtn.className = "chat-title-btn";
+    titleBtn.textContent = (chat.pinned ? "📌 " : "") + chat.title;
+    titleBtn.onclick = () => {
       activeChatId = chat.id;
+      chat.unread = false;
+      saveChats();
       renderSidebar();
       renderMessages();
     };
-    chatListEl.appendChild(item);
+
+    const menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.className = "chat-menu-btn";
+    menuBtn.textContent = "⋮";
+    menuBtn.onclick = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll(".chat-menu-popover.open").forEach((m) => {
+        if (m !== menu) m.classList.remove("open");
+      });
+      menu.classList.toggle("open");
+    };
+
+    const menu = document.createElement("div");
+    menu.className = "chat-menu-popover";
+
+    const options = [
+      {
+        label: "Share conversation",
+        action: () => {
+          const text = chat.messages.map((m) => `${m.sender.toUpperCase()}: ${m.text}`).join("\n\n");
+          navigator.clipboard?.writeText(text || chat.title);
+          alert("Conversation copied to clipboard.");
+        }
+      },
+      {
+        label: chat.pinned ? "Unpin" : "Pin",
+        action: () => {
+          chat.pinned = !chat.pinned;
+          saveChats();
+          renderSidebar();
+        }
+      },
+      {
+        label: "Rename",
+        action: () => {
+          const nextName = prompt("Rename chat:", chat.title);
+          if (nextName && nextName.trim()) {
+            chat.title = nextName.trim().slice(0, 40);
+            saveChats();
+            renderSidebar();
+          }
+        }
+      },
+      {
+        label: chat.unread ? "Mark as read" : "Mark as unread",
+        action: () => {
+          chat.unread = !chat.unread;
+          saveChats();
+          renderSidebar();
+        }
+      },
+      {
+        label: "Delete",
+        action: () => {
+          chats = chats.filter((c) => c.id !== chat.id);
+          if (activeChatId === chat.id) {
+            activeChatId = chats[0]?.id || null;
+            if (!activeChatId) createNewChat();
+          }
+          saveChats();
+          renderSidebar();
+          renderMessages();
+        }
+      }
+    ];
+
+    options.forEach((opt) => {
+      const itemBtn = document.createElement("button");
+      itemBtn.type = "button";
+      itemBtn.className = "chat-menu-item";
+      itemBtn.textContent = opt.label;
+      itemBtn.onclick = (e) => {
+        e.stopPropagation();
+        menu.classList.remove("open");
+        opt.action();
+      };
+      menu.appendChild(itemBtn);
+    });
+
+    row.appendChild(titleBtn);
+    row.appendChild(menuBtn);
+    row.appendChild(menu);
+    chatListEl.appendChild(row);
   });
 }
+
+document.addEventListener("click", () => {
+  document.querySelectorAll(".chat-menu-popover.open").forEach((m) => m.classList.remove("open"));
+});
 
 function renderMessages() {
   const current = chats.find((c) => c.id === activeChatId);
