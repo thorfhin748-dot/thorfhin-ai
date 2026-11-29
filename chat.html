@@ -241,7 +241,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
   color: #ef4444;
   opacity: 1;
 }
-  
+#nl-badge-frame {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}  
 </style>
 </head>
 <body>
@@ -347,7 +351,18 @@ window.addEventListener("pagehide", stopVoiceInput);
 } else if (micBtn) {
   micBtn.style.display = "none";
 }
+const removeNetlifyBadge = () => {
+  const badgeFrame = document.getElementById("nl-badge-frame");
+  if (badgeFrame) {
+    badgeFrame.remove();
+  }
+};
 
+removeNetlifyBadge();
+new MutationObserver(removeNetlifyBadge).observe(document.body, {
+  childList: true,
+  subtree: true
+});
 const history = [
   {
     role: "user",
