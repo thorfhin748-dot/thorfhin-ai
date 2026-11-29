@@ -197,6 +197,45 @@ button:disabled{opacity:.5;cursor:not-allowed}
     word-break: break-word;
   }
 }
+  .msg.thinking {
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+  color: var(--muted, #9aa9bd);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.msg.thinking::after {
+  content: "•••";
+  letter-spacing: 3px;
+  animation: pulseDots 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseDots {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+#micBtn {
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#micBtn.listening {
+  border-color: #ef4444;
+  color: #ef4444;
+}
   
 </style>
 </head>
@@ -219,6 +258,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
     <form id="chat-form">
       <input id="prompt" type="text" placeholder="Message Thorfhin AI..." autocomplete="off" required />
+      <button id="micBtn" type="button" aria-label="Voice input">🎤</button>
       <button type="submit" id="send-btn">Send</button>
     </form>
   </div>
@@ -229,6 +269,53 @@ button:disabled{opacity:.5;cursor:not-allowed}
   const form = document.getElementById("chat-form");
   const input = document.getElementById("prompt");
   const btn = document.getElementById("send-btn");
+  const micBtn = document.getElementById("micBtn");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (micBtn && SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  let isListening = false;
+
+  micBtn.addEventListener("click", () => {
+    if (isListening) {
+      recognition.stop();
+      return;
+    }
+    try {
+      recognition.start();
+    } catch (err) {
+      console.error("Speech recognition start error:", err);
+    }
+  });
+
+  recognition.onstart = () => {
+    isListening = true;
+    micBtn.classList.add("listening");
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0]?.[0]?.transcript || "";
+    if (transcript) {
+      input.value = input.value ? `${input.value} ${transcript}` : transcript;
+      input.focus();
+    }
+  };
+
+  recognition.onerror = (event) => {
+    console.error("Speech recognition error:", event.error);
+  };
+
+  recognition.onend = () => {
+    isListening = false;
+    micBtn.classList.remove("listening");
+  };
+} else if (micBtn) {
+  micBtn.style.display = "none";
+}
 
 const history = [
   {
