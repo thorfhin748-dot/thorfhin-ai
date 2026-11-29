@@ -40,4 +40,13 @@ export default async (req) => {
         body: JSON.stringify(payload)
       }
     );
+
+   const data = await apiRes.json();
+    return Response.json(data, { status: apiRes.status });
+  } catch (err) {
+    return Response.json(
+      { error: { message: "Backend proxy error." } },
+      { status: 500 }
+    );
+  }
 };
