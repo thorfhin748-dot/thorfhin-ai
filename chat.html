@@ -97,6 +97,29 @@ button:disabled{opacity:.5;cursor:not-allowed}
   min-width: 0;
 }
 
+  @media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  #sidebar {
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .chat-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .msg {
+    max-width: 88%;
+    word-break: break-word;
+  }
+}
   
 </style>
 </head>
