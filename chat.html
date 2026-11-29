@@ -221,20 +221,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #micBtn {
   background: transparent;
   color: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  width: 38px;
-  height: 38px;
+  border: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   cursor: pointer;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  opacity: 0.85;
+}
+
+#micBtn:hover {
+  opacity: 1;
 }
 
 #micBtn.listening {
-  border-color: #ef4444;
   color: #ef4444;
+  opacity: 1;
 }
   
 </style>
@@ -258,7 +263,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
     <form id="chat-form">
       <input id="prompt" type="text" placeholder="Message Thorfhin AI..." autocomplete="off" required />
-      <button id="micBtn" type="button" aria-label="Voice input">🎤</button>
+     <button id="micBtn" type="button" aria-label="Voice input">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+    <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+    <line x1="12" y1="18" x2="12" y2="21"></line>
+    <line x1="9" y1="21" x2="15" y2="21"></line>
+  </svg>
+</button>
       <button type="submit" id="send-btn">Send</button>
     </form>
   </div>
@@ -313,6 +325,25 @@ if (micBtn && SpeechRecognition) {
     isListening = false;
     micBtn.classList.remove("listening");
   };
+  const stopVoiceInput = () => {
+  if (isListening) {
+    try {
+      recognition.stop();
+    } catch (err) {
+      console.error("Speech recognition stop error:", err);
+    }
+  }
+  isListening = false;
+  micBtn.classList.remove("listening");
+};
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopVoiceInput();
+  }
+});
+
+window.addEventListener("pagehide", stopVoiceInput);
 } else if (micBtn) {
   micBtn.style.display = "none";
 }
