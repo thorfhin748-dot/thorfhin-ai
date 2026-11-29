@@ -149,12 +149,59 @@ function addMessage(text, sender) {
   messagesEl.scrollTop = messagesEl.scrollHeight;
   return div;
 }
-const savedHistory = JSON.parse(localStorage.getItem("thorfhin_history")) || [];
-if (savedHistory.length > 0) {
-  history.push(...savedHistory);
-  savedHistory.forEach(item => {
-    addMessage(item.parts[0].text, item.role === "user" ? "user" : "bot");
+const newChatBtn = document.getElementById("newChatBtn");
+const chatListEl = document.getElementById("chatList");
+
+const STORAGE_KEY = "thorfhin_chats_v1";
+let chats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let activeChatId = chats[0]?.id || null;
+
+function saveChats() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+}
+
+function createNewChat() {
+  const id = "chat_" + Date.now();
+  const newChat = { id, title: "New chat", messages: [] };
+  chats.unshift(newChat);
+  activeChatId = id;
+  saveChats();
+  renderSidebar();
+  renderMessages();
+}
+
+function renderSidebar() {
+  chatListEl.innerHTML = "";
+  chats.forEach((chat) => {
+    const item = document.createElement("div");
+    item.className = "chat-item" + (chat.id === activeChatId ? " active" : "");
+    item.textContent = chat.title;
+    item.onclick = () => {
+      activeChatId = chat.id;
+      renderSidebar();
+      renderMessages();
+    };
+    chatListEl.appendChild(item);
   });
+}
+
+function renderMessages() {
+  const current = chats.find((c) => c.id === activeChatId);
+  messagesEl.innerHTML = "";
+  if (!current || current.messages.length === 0) {
+    addMessage("Hi! I'm Thorfhin AI. Ask me anything about coding, study topics, or anything else.", "bot");
+    return;
+  }
+  current.messages.forEach((m) => addMessage(m.text, m.sender));
+}
+
+newChatBtn.addEventListener("click", createNewChat);
+
+if (!activeChatId) {
+  createNewChat();
+} else {
+  renderSidebar();
+  renderMessages();
 }
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -209,6 +256,16 @@ localStorage.setItem("thorfhin_history", JSON.stringify(history));
     thinkingMsg.textContent = reply;
     history.push({ role: "model", parts: [{ text: reply }] });
     localStorage.setItem("thorfhin_history", JSON.stringify(history));
+    const currentChat = chats.find((c) => c.id === activeChatId);
+if (currentChat) {
+  if (currentChat.messages.length === 0) {
+    currentChat.title = userText.slice(0, 32) || "New chat";
+  }
+  currentChat.messages.push({ sender: "user", text: userText });
+  currentChat.messages.push({ sender: "bot", text: reply });
+  saveChats();
+  renderSidebar();
+}
   } catch (err) {
     thinkingMsg.textContent = "Error connecting to AI. Check your API key or internet connection.";
   } finally {
