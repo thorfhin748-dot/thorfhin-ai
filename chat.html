@@ -3306,7 +3306,7 @@ if (form) {
           const timer = setTimeout(() => controller.abort(), 12000);
 
           try {
-            const res = await fetch("/.netlify/functions/chat", {
+            const res = await fetch("https://thorfhin-all-in-one-api.thorfhin748.workers.dev/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ history: history, model: model }),
