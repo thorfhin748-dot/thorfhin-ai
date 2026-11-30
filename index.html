@@ -19,227 +19,777 @@
   :root:not([data-theme="light"]){--bg:#0E1624;--surface:#152033;--ink:#E8EDF5;--muted:#9AA9BD;--accent:#7C9BFF;--line:#26344B;color-scheme:dark}
 }
 :root[data-theme="dark"]{--bg:#0E1624;--surface:#152033;--ink:#E8EDF5;--muted:#9AA9BD;--accent:#7C9BFF;--line:#26344B;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 1.5rem);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:46rem;margin:0 auto;padding:4rem 1.5rem 3rem}
-h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
-h1{font-weight:800;font-size:clamp(2.6rem,9vw,4.6rem);letter-spacing:-.03em}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1.0625rem/1.68 "IBM Plex Sans",system-ui,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:46rem;margin:0 auto;padding:4rem 1.5rem 3.5rem;counter-reset:s}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.12;margin:0}
+h1{
+  font-weight:800;
+  font-size:clamp(2.6rem,9vw,4.6rem);
+  letter-spacing:-.03em;
+  background:linear-gradient(90deg,var(--ink) 0%,var(--accent) 45%,#FF4FD8 75%,var(--ink) 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:titleShimmer 7s linear infinite, heroIn .8s cubic-bezier(.16,1,.3,1) both;
+}
 h2{font-weight:600;font-size:1.5rem;margin-bottom:1rem}
 h3{font-weight:600;font-size:1.15rem}
 p{margin:0 0 1rem;max-width:60ch}
 a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.lede{font-size:1.25rem;color:var(--muted);margin-top:1.25rem}
-.code{margin-top:2rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;overflow-x:auto;white-space:pre}
-section{margin-top:4rem}
-.skills{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding:0;margin:0;list-style:none}
-.skills li{border-bottom:2px solid var(--line);padding-bottom:.15rem}
-.projects{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.projects li{padding:1.25rem 0;border-bottom:1px solid var(--line)}
-.projects p{margin:.35rem 0 0;color:var(--muted)}
-.meta{font-size:.9rem;color:var(--muted)}
-footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-.live{margin-top:1rem;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
-.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#2BD97C;margin-right:.5rem;animation:ping 1.6s ease-out infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(43,217,124,.6)}100%{box-shadow:0 0 0 .6rem rgba(43,217,124,0)}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.25}}
-@keyframes flicker{0%,100%{opacity:1}50%{opacity:.55}}
-.bot{animation:floaty 4s ease-in-out infinite}
-.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
-.glow{animation:flicker 1.8s ease-in-out infinite}
-.holo{animation:flicker 2.6s ease-in-out infinite}
-.stars circle{animation:twinkle 3s ease-in-out infinite}
-.stars circle:nth-child(2n){animation-delay:-1s}
-.stars circle:nth-child(3n){animation-delay:-2s}
-.js section{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.js section.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js section{opacity:1;transform:none}}
-.cta{margin-top:4rem;padding:2.5rem 1.5rem;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.cta h2{margin-bottom:.5rem}
-.cta p{margin:0 auto 1.5rem;color:var(--muted)}
-.btn{display:inline-block;padding:.9rem 2rem;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:500;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(47,91,234,.35)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1{background:linear-gradient(90deg,var(--ink) 0%,var(--accent) 55%,#FF4FD8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{
+  font-size:1.25rem;
+  color:var(--muted);
+  margin-top:1.15rem;
+  animation:heroIn .85s cubic-bezier(.16,1,.3,1) .1s both;
+}
 header{margin-bottom:2.5rem}
-.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:3px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#22D3EE,var(--accent),#FF4FD8);z-index:20}
-main{counter-reset:s}
+.hero-stage{
+  position:relative;
+  margin-top:2rem;
+  border-radius:18px;
+  transform-style:preserve-3d;
+  perspective:1100px;
+  animation:heroIn .95s cubic-bezier(.16,1,.3,1) .18s both;
+}
+.hero-svg{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  box-shadow:0 24px 60px rgba(7,11,36,.45),0 0 0 1px var(--line);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+  will-change:transform;
+}
+.hero-stage:hover .hero-svg{
+  box-shadow:0 30px 75px rgba(47,91,234,.32),0 0 32px rgba(34,211,238,.22),0 0 0 1px var(--accent);
+}
+
+/* Interactive Clickable Zones Inside SVG */
+.hit-zone{cursor:pointer}
+.hit-zone:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.click-ring{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:clickRipple .65s cubic-bezier(.16,1,.3,1) forwards;
+  pointer-events:none;
+}
+@keyframes clickRipple{
+  0%{opacity:.95;transform:scale(.25)}
+  100%{opacity:0;transform:scale(2.4)}
+}
+
+.bot-status-bar{
+  margin-top:.85rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.5rem 1rem;
+}
+.live{
+  margin:0;
+  color:var(--muted);
+  font-size:.95rem;
+  font-variant-numeric:tabular-nums;
+  display:flex;
+  align-items:center;
+  animation:heroIn .95s cubic-bezier(.16,1,.3,1) .26s both;
+}
+.bot-hint{
+  margin:0;
+  color:var(--muted);
+  font-size:.86rem;
+  opacity:.88;
+}
+.bot-hint strong{color:var(--ink);font-weight:500}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#2BD97C;margin-right:.55rem;animation:ping 1.6s ease-out infinite}
+
+/* Keyframes */
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes titleShimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(43,217,124,.7)}100%{box-shadow:0 0 0 .65rem rgba(43,217,124,0)}}
+@keyframes botHover{0%,100%{transform:translateY(0px) rotate(0deg)}35%{transform:translateY(-9px) rotate(-.6deg)}70%{transform:translateY(-4px) rotate(.6deg)}}
+@keyframes headScan{0%,100%{transform:rotate(0deg) translateX(0)}22%{transform:rotate(-2.2deg) translateX(-2px)}55%{transform:rotate(2.4deg) translateX(2.5px)}80%{transform:rotate(-.8deg) translateX(-1px)}}
+@keyframes armLeft{0%,100%{transform:rotate(0deg)}50%{transform:rotate(4deg)}}
+@keyframes armRight{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-5deg) translateY(-2px)}}
+@keyframes armTapAction{
+  0%{transform:rotate(0deg) translateY(0)}
+  35%{transform:rotate(-16deg) translate(-5px,-4px)}
+  60%{transform:rotate(-8deg) translate(-2px,-1px)}
+  100%{transform:rotate(0deg) translateY(0)}
+}
+@keyframes botAckPulse{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.035) translateY(-4px)}
+  100%{transform:scale(1)}
+}
+@keyframes thrusterPulse{0%,100%{transform:scaleY(.88) scaleX(.95);opacity:.78}50%{transform:scaleY(1.22) scaleX(1.06);opacity:1}}
+@keyframes shadowBreath{0%,100%{transform:scale(1);opacity:.55}35%{transform:scale(.84);opacity:.32}70%{transform:scale(.92);opacity:.44}}
+@keyframes eyeBlink{0%,44%,48%,92%,96%,100%{transform:scaleY(1)}46%,94%{transform:scaleY(.08)}}
+@keyframes coreSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes coreSpinRev{0%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
+@keyframes coreBeat{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.16);opacity:1}}
+@keyframes beaconPulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes holoFloat{0%,100%{transform:translateY(0px)}50%{transform:translateY(-6px)}}
+@keyframes scanlineMove{0%{transform:translateY(0px);opacity:0}15%{opacity:.7}85%{opacity:.7}100%{transform:translateY(76px);opacity:0}}
+@keyframes barDance1{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@keyframes barDance2{0%,100%{transform:scaleY(.7)}50%{transform:scaleY(1.15)}}
+@keyframes barDance3{0%,100%{transform:scaleY(1.05)}50%{transform:scaleY(.62)}}
+@keyframes barDance4{0%,100%{transform:scaleY(.8)}50%{transform:scaleY(1.12)}}
+@keyframes dataDash{to{stroke-dashoffset:-36}}
+@keyframes gridFlow{to{stroke-dashoffset:36}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.6)}}
+@keyframes badgeBob1{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes badgeBob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes nebulaDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(14px,-8px) scale(1.06)}}
+
+/* Animated SVG layers */
+.bot{transform-box:fill-box;transform-origin:center;animation:botHover 4.6s ease-in-out infinite}
+.bot.reacting{animation:botHover 4.6s ease-in-out infinite, botAckPulse .55s cubic-bezier(.16,1,.3,1)}
+.bot-head{transform-box:fill-box;transform-origin:50% 90%;animation:headScan 6.5s ease-in-out infinite;transition:transform .25s ease}
+.arm-l{transform-box:fill-box;transform-origin:85% 15%;animation:armLeft 4.6s ease-in-out infinite}
+.arm-r{transform-box:fill-box;transform-origin:15% 15%;animation:armRight 3.8s ease-in-out infinite}
+.arm-r.tapping{animation:armRight 3.8s ease-in-out infinite, armTapAction .55s cubic-bezier(.22,1,.36,1)}
+.thruster{transform-box:fill-box;transform-origin:50% 0%;animation:thrusterPulse .45s ease-in-out infinite}
+.thruster.boost{animation:thrusterPulse .2s ease-in-out infinite}
+.bot-shadow{transform-box:fill-box;transform-origin:center;animation:shadowBreath 4.6s ease-in-out infinite}
+.eye-lid{transform-box:fill-box;transform-origin:center;animation:eyeBlink 5.2s infinite}
+.core-ring-1{transform-box:fill-box;transform-origin:center;animation:coreSpin 9s linear infinite}
+.core-ring-1.overdrive{animation:coreSpin 1.4s linear infinite}
+.core-ring-2{transform-box:fill-box;transform-origin:center;animation:coreSpinRev 6s linear infinite}
+.core-ring-2.overdrive{animation:coreSpinRev 1s linear infinite}
+.core-orb{transform-box:fill-box;transform-origin:center;animation:coreBeat 2.2s ease-in-out infinite}
+.beacon{transform-box:fill-box;transform-origin:center;animation:beaconPulse 1.8s ease-in-out infinite}
+.holo-panel{transform-box:fill-box;transform-origin:center;animation:holoFloat 3.6s ease-in-out infinite}
+.holo-scan{animation:scanlineMove 2.8s linear infinite}
+.hbar-1{transform-box:fill-box;transform-origin:bottom;animation:barDance1 2.1s ease-in-out infinite}
+.hbar-2{transform-box:fill-box;transform-origin:bottom;animation:barDance2 1.8s ease-in-out infinite}
+.hbar-3{transform-box:fill-box;transform-origin:bottom;animation:barDance3 2.4s ease-in-out infinite}
+.hbar-4{transform-box:fill-box;transform-origin:bottom;animation:barDance4 1.9s ease-in-out infinite}
+.data-beam{animation:dataDash 1.4s linear infinite}
+.grid-scroll{animation:gridFlow 2.2s linear infinite}
+.nebula{transform-box:fill-box;transform-origin:center;animation:nebulaDrift 11s ease-in-out infinite}
+.stars circle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+.stars circle:nth-child(2n){animation-delay:-1.1s}
+.stars circle:nth-child(3n){animation-delay:-2.3s}
+.badge-1{animation:badgeBob1 3.4s ease-in-out infinite}
+.badge-2{animation:badgeBob2 3.4s ease-in-out infinite;animation-delay:-1.5s}
+
+/* Progress & Sections — Butter-Smooth Vertical Reveal */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:3px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#22D3EE,var(--accent),#FF4FD8);z-index:20;will-change:transform}
 section{counter-increment:s;position:relative;overflow:hidden;margin-top:1.5rem;padding:1.75rem;background:var(--surface);border:1px solid var(--line);border-radius:20px}
 section::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#22D3EE,var(--accent),#FF4FD8)}
-section::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(18rem circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
+section::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(20rem circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
 section:hover::after{opacity:1}
 section h2::before{content:"0" counter(s);display:block;margin-bottom:.35rem;font:500 .8rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--accent)}
-.js section{transition:opacity .7s ease,transform .7s ease,box-shadow .3s ease,border-color .3s ease}
-.js section:nth-of-type(odd){transform:translate(-28px,22px)}
-.js section:nth-of-type(even){transform:translate(28px,22px)}
+
+.js section{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),box-shadow .32s ease,border-color .32s ease;
+  will-change:opacity,transform;
+}
 .js section.in{opacity:1;transform:none}
 .js section.in:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 44px rgba(15,27,45,.14)}
+
+/* Chips */
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1.25rem 0 0;padding:0}
-.chips li{display:flex;align-items:center;gap:.5rem;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 8%,var(--surface));font-size:.95rem}
-.chips li::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--d,var(--accent))}
+.chips li{display:flex;align-items:center;gap:.5rem;padding:.48rem 1rem;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 8%,var(--surface));font-size:.95rem;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),border-color .22s ease,box-shadow .22s ease}
+.chips li:hover{transform:translateY(-2px) scale(1.03);border-color:var(--d,var(--accent));box-shadow:0 6px 16px color-mix(in srgb,var(--d,var(--accent)) 22%,transparent)}
+.chips li::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--d,var(--accent));box-shadow:0 0 8px var(--d,var(--accent))}
 .chips li:nth-child(5n+1){--d:#22D3EE}.chips li:nth-child(5n+2){--d:#A855F7}.chips li:nth-child(5n+3){--d:#FF4FD8}.chips li:nth-child(5n+4){--d:#FFD36B}.chips li:nth-child(5n+5){--d:#2BD97C}
-.js .chips li{opacity:0;transform:scale(.85);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.3,1.4);transition-delay:calc(var(--i,0)*90ms + 250ms)}
+.js .chips li{opacity:0;transform:translateY(10px) scale(.94);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.2,.9,.3,1.4),border-color .2s ease,box-shadow .2s ease;transition-delay:calc(var(--i,0)*70ms + 160ms)}
 .js section.in .chips li{opacity:1;transform:none}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;border-top:0}
-.projects li{padding:1.1rem;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c,var(--accent));border-radius:14px;transition:transform .2s ease,box-shadow .2s ease}
+.js section.in .chips li:hover{transition-delay:0ms;transform:translateY(-2px) scale(1.03)}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:1rem;list-style:none;margin:0;padding:0;border-top:0}
+.projects li{display:flex;flex-direction:column;padding:1.15rem;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c,var(--accent));border-radius:14px;transition:transform .28s cubic-bezier(.16,1,.3,1),box-shadow .28s ease,border-color .28s ease}
 .projects li:nth-child(1){--c:#22D3EE}.projects li:nth-child(2){--c:#A855F7}.projects li:nth-child(3){--c:#FF4FD8}
-.projects li:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,27,45,.12)}
+.projects li p{margin:.4rem 0 0;color:var(--muted)}
+.projects li .meta{margin-top:auto;padding-top:.75rem;font-size:.86rem;color:var(--muted)}
+.projects li:hover{transform:translateY(-4px);border-color:var(--c,var(--accent));box-shadow:0 12px 28px rgba(15,27,45,.13)}
+
+/* Contact Tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
-.tile{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .2s ease,border-color .2s ease}
-.tile small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.tile{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s ease,box-shadow .25s ease}
+.tile small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.15rem}
 .tile span{font-weight:500;overflow-wrap:anywhere}
-.tile:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tile:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px rgba(15,27,45,.1)}
 .tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* CTA */
+.cta{margin-top:2.75rem;padding:2.5rem 1.5rem;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#22D3EE,var(--accent),#FF4FD8)}
+.cta h2{margin-bottom:.5rem}
+.cta p{margin:0 auto 1.5rem;color:var(--muted)}
+.btn{display:inline-block;padding:.92rem 2.15rem;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:500;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-22deg);transition:left .55s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(47,91,234,.38)}
+.btn:hover::after{left:160%}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Back to Top Pill */
+.to-top{
+  position:fixed;
+  right:1.25rem;
+  bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));
+  width:2.6rem;
+  height:2.6rem;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:1.1rem;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(15,27,45,.16);
+  opacity:0;
+  transform:translateY(12px) scale(.9);
+  pointer-events:none;
+  transition:opacity .3s ease,transform .3s cubic-bezier(.16,1,.3,1),border-color .2s ease;
+  z-index:15;
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{border-color:var(--accent);transform:translateY(-3px)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js section,.js .chips li{opacity:1;transform:none}}
 @media (max-width:480px){section{padding:1.25rem}}
+
+/* ===== Realism + interaction upgrade ===== */
+.hit-zone{transition:filter .2s ease}
+.hit-zone:hover{filter:brightness(1.22) drop-shadow(0 0 6px rgba(34,211,238,.75))}
+.hit-zone:active{filter:brightness(1.5) drop-shadow(0 0 10px rgba(255,79,216,.9))}
+.thruster{cursor:pointer}
+.spark{transform-box:fill-box;transform-origin:center;animation:spark .7s ease-out forwards;pointer-events:none}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+@keyframes armWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-58deg)}50%{transform:rotate(-18deg)}75%{transform:rotate(-58deg)}}
+.arm-l.waving{animation:armWave .55s ease-in-out 4}
+@keyframes botDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-12px) rotate(-3deg)}75%{transform:translateY(-12px) rotate(3deg)}}
+.bot.dance{animation:botDance .5s ease-in-out infinite}
+.scanbeam{animation:scanDown 1.3s linear forwards;pointer-events:none}
+@keyframes scanDown{0%{transform:translateY(0);opacity:0}15%{opacity:.85}85%{opacity:.85}100%{transform:translateY(230px);opacity:0}}
+.console{margin-top:1rem;padding:1rem 1.1rem;background:#0B1224;color:#CFE9FF;border:1px solid #26344B;border-radius:14px;font:500 .82rem ui-monospace,Menlo,Consolas,monospace}
+.readouts{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-bottom:.8rem}
+.readouts b{color:#6FE3FF;font-weight:500}
+.cbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.cbtns button{font:inherit;color:#CFE9FF;background:#13203C;border:1px solid #2C4A7A;border-radius:999px;padding:.4rem .95rem;cursor:pointer;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.cbtns button:hover{background:#1B3160;border-color:#22D3EE;transform:translateY(-1px)}
+.cbtns button:active{transform:scale(.95)}
+.cbtns button:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.clog{list-style:none;margin:0;padding:0;min-height:4.2em;color:#8FB2D8}
+.clog li::before{content:"› ";color:#2BD97C}
+.clog li:first-child{color:#E8F6FF}
+
+.console{background:linear-gradient(180deg,#0E1830,#080E1E);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(3,8,24,.35)}
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cbtns button{display:inline-flex;align-items:center;gap:.45rem}
+.cbtns .x{display:none}.cbtns .off .x{display:inline}.cbtns .off .w{display:none}
+.gauge{display:inline-block;width:3.2rem;height:.38rem;margin-left:.45rem;border-radius:9px;background:#1A2745;vertical-align:middle;overflow:hidden}
+.gauge u{display:block;height:100%;width:98%;border-radius:9px;background:linear-gradient(90deg,#22D3EE,#2BD97C);transition:width .6s ease}
+.gauge.hot u{background:linear-gradient(90deg,#FFD36B,#FF8A5C)}
+.tap{position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#skills .chips li::after{content:"\2197";margin-left:.15rem;color:var(--d,var(--accent));font-size:.85em}
+.projects li.tap h3 a{pointer-events:none;text-decoration:none}
+.projects li.tap::after{content:"Ask Thorfhin \2197";margin-top:.6rem;font-size:.82rem;color:var(--c,var(--accent))}
+.rip{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);opacity:.45;pointer-events:none;animation:ripOut .65s ease-out forwards}
+@keyframes ripOut{to{transform:scale(34);opacity:0}}
+.tap-hint{font-size:.88rem;color:var(--muted)}
+.aichat{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:1rem;visibility:hidden;pointer-events:none}
+.aichat.open{visibility:visible;pointer-events:auto}
+.aichat .scrim{position:absolute;inset:0;background:rgba(5,9,22,.55);backdrop-filter:blur(0);opacity:0;transition:opacity .35s ease,backdrop-filter .35s ease}
+.aichat.open .scrim{opacity:1;backdrop-filter:blur(6px)}
+.cwin{position:relative;width:min(34rem,100%);height:min(34rem,82vh);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(7,11,36,.55),0 0 0 1px var(--accent);transform:translateY(60px) scale(.92);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .35s ease}
+.aichat.open .cwin{transform:none;opacity:1}
+.cwin::before{content:"";height:4px;background:linear-gradient(90deg,#22D3EE,var(--accent),#FF4FD8);background-size:200% 100%;animation:titleShimmer 4s linear infinite}
+.chead{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);font-weight:500}
+.chead .dot{margin:0}.chead button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:2rem;height:2rem;cursor:pointer;font-size:1rem}
+.chead button:hover{border-color:var(--accent)}
+.clogb{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.msg{max-width:84%;padding:.65rem .95rem;border-radius:16px;font-size:.97rem;line-height:1.5;animation:msgIn .35s cubic-bezier(.16,1,.3,1)}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--bg);border-bottom-right-radius:4px}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.typing i{display:inline-block;width:.45rem;height:.45rem;margin:0 .12rem;border-radius:50%;background:var(--muted);animation:tdot 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.cform{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid var(--line)}
+.cform input{flex:1;font:inherit;padding:.65rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.cform input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.cform button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:0 1.2rem;background:var(--accent);color:var(--bg);cursor:pointer;transition:transform .15s ease}
+.cform button.press{transform:scale(.88)}
+body{transition:opacity .38s ease,transform .38s ease}
+body.leaving{opacity:0;transform:scale(.97)}
 </style>
 <script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 <div class="progress" id="bar"></div>
-<main>
+<main id="top">
   <header>
     <h1>Hi, I’m Thorfhin AI.</h1>
-    <p class="lede">I’m an AI that helps you with work and all kinds of stuff.</p>
-    <svg viewBox="0 0 600 340" role="img" aria-label="A colorful futuristic robot with glowing eyes standing in a neon city at night, with a holographic screen and a ringed planet" style="width:100%;height:auto;display:block;margin-top:2rem;border-radius:16px">
-      <defs>
-        <clipPath id="clip"><rect width="600" height="340" rx="16"/></clipPath>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B24"/><stop offset=".55" stop-color="#1E1B5A"/><stop offset=".85" stop-color="#8E2F9B"/><stop offset="1" stop-color="#FF8A5C"/></linearGradient>
-        <radialGradient id="planet" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#FFE29A"/><stop offset=".5" stop-color="#FF6B8B"/><stop offset="1" stop-color="#5B2BD8"/></radialGradient>
-        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9D6EA"/><stop offset="1" stop-color="#8EA2C0"/></linearGradient>
-        <radialGradient id="eye"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#6FE3FF"/><stop offset="1" stop-color="#1E90FF"/></radialGradient>
-        <radialGradient id="core"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFE066"/><stop offset="1" stop-color="#FF6B35"/></radialGradient>
-        <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".35"/><stop offset="1" stop-color="#A855F7" stop-opacity=".35"/></linearGradient>
-        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1B7A"/><stop offset="1" stop-color="#0B0A2A"/></linearGradient>
-        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
-      </defs>
-      <g clip-path="url(#clip)">
-        <rect width="600" height="340" fill="url(#sky)"/>
-        <ellipse cx="130" cy="90" rx="110" ry="50" fill="#FF4FD8" opacity=".28" filter="url(#soft)"/>
-        <ellipse cx="330" cy="40" rx="120" ry="40" fill="#22D3EE" opacity=".22" filter="url(#soft)"/>
-        <g class="stars">
-          <circle cx="40" cy="30" r="2" fill="#fff"/><circle cx="110" cy="60" r="1.5" fill="#FFE066"/><circle cx="200" cy="25" r="2" fill="#fff"/><circle cx="270" cy="55" r="1.5" fill="#6FE3FF"/><circle cx="360" cy="30" r="2" fill="#fff"/><circle cx="420" cy="70" r="1.5" fill="#FF4FD8"/><circle cx="570" cy="40" r="2" fill="#fff"/><circle cx="560" cy="150" r="1.5" fill="#FFE066"/><circle cx="30" cy="160" r="1.5" fill="#6FE3FF"/><circle cx="330" cy="100" r="1.5" fill="#fff"/>
+    <p class="lede">Your smart digital partner for writing, coding, planning, and getting things done fast.</p>
+
+    <div class="hero-stage" id="heroStage">
+      <svg class="hero-svg" id="robotScene" viewBox="0 0 600 340" role="img" aria-label="Interactive futuristic robot with articulated metallic armor hovering in a neon city at night beside a holographic screen and ringed planet. Click the robot core, hologram display, or status badges to interact.">
+        <defs>
+          <clipPath id="clip"><rect width="600" height="340" rx="16"/></clipPath>
+          <clipPath id="holoClip"><rect x="418" y="114" width="114" height="86" rx="10"/></clipPath>
+
+          <!-- Environment Gradients -->
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#070B24"/>
+            <stop offset=".52" stop-color="#1E1B5A"/>
+            <stop offset=".84" stop-color="#8E2F9B"/>
+            <stop offset="1" stop-color="#FF8A5C"/>
+          </linearGradient>
+          <radialGradient id="planet" cx=".32" cy=".32" r=".78">
+            <stop offset="0" stop-color="#FFF0B8"/>
+            <stop offset=".45" stop-color="#FF6B8B"/>
+            <stop offset=".85" stop-color="#5B2BD8"/>
+            <stop offset="1" stop-color="#25106B"/>
+          </radialGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2A1B7A"/>
+            <stop offset=".45" stop-color="#15104A"/>
+            <stop offset="1" stop-color="#08071F"/>
+          </linearGradient>
+          <linearGradient id="cityFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1B1458"/>
+            <stop offset="1" stop-color="#0C092E"/>
+          </linearGradient>
+
+          <!-- Realistic Brushed Titanium & Chrome Gradients -->
+          <linearGradient id="armorLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".28" stop-color="#E2EAF6"/>
+            <stop offset=".68" stop-color="#A6B7D1"/>
+            <stop offset="1" stop-color="#647796"/>
+          </linearGradient>
+          <linearGradient id="armorCyl" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5E708E"/>
+            <stop offset=".22" stop-color="#DCE5F2"/>
+            <stop offset=".45" stop-color="#FFFFFF"/>
+            <stop offset=".78" stop-color="#96A8C4"/>
+            <stop offset="1" stop-color="#485773"/>
+          </linearGradient>
+          <linearGradient id="darkAlloy" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#37455E"/>
+            <stop offset=".5" stop-color="#1C2538"/>
+            <stop offset="1" stop-color="#0D1322"/>
+          </linearGradient>
+          <linearGradient id="visorGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#05091A"/>
+            <stop offset=".5" stop-color="#0B1536"/>
+            <stop offset="1" stop-color="#142759"/>
+          </linearGradient>
+          <linearGradient id="visorSheen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/>
+            <stop offset=".45" stop-color="#6FE3FF" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="rimCyan" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#22D3EE" stop-opacity=".85"/>
+            <stop offset=".4" stop-color="#22D3EE" stop-opacity="0"/>
+            <stop offset=".6" stop-color="#FF4FD8" stop-opacity="0"/>
+            <stop offset="1" stop-color="#FF4FD8" stop-opacity=".8"/>
+          </linearGradient>
+
+          <!-- Optical & Energy Gradients -->
+          <radialGradient id="eyeIris" cx=".4" cy=".4" r=".6">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".35" stop-color="#8CF0FF"/>
+            <stop offset=".75" stop-color="#1E90FF"/>
+            <stop offset="1" stop-color="#0A2E7A"/>
+          </radialGradient>
+          <radialGradient id="coreGlow">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".32" stop-color="#FFE680"/>
+            <stop offset=".68" stop-color="#FF7B39"/>
+            <stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="thrusterFlame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".3" stop-color="#22D3EE"/>
+            <stop offset=".75" stop-color="#7C9BFF" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="holoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22D3EE" stop-opacity=".28"/>
+            <stop offset=".5" stop-color="#2F5BEA" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#A855F7" stop-opacity=".32"/>
+          </linearGradient>
+
+          <!-- Filters -->
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="2.8" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="strongGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="5.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="20"/>
+          </filter>
+        </defs>
+
+        <g clip-path="url(#clip)">
+          <!-- Sky & Atmospheric Nebulae -->
+          <rect width="600" height="340" fill="url(#sky)"/>
+          <ellipse class="nebula" cx="140" cy="88" rx="125" ry="52" fill="#FF4FD8" opacity=".26" filter="url(#soft)"/>
+          <ellipse class="nebula" cx="340" cy="44" rx="135" ry="42" fill="#22D3EE" opacity=".22" filter="url(#soft)"/>
+
+          <!-- Twinkling Starfield -->
+          <g class="stars">
+            <circle cx="42" cy="30" r="1.8" fill="#fff"/>
+            <circle cx="110" cy="60" r="1.4" fill="#FFE066"/>
+            <circle cx="198" cy="24" r="1.9" fill="#fff"/>
+            <circle cx="268" cy="54" r="1.4" fill="#6FE3FF"/>
+            <circle cx="360" cy="28" r="1.8" fill="#fff"/>
+            <circle cx="418" cy="68" r="1.5" fill="#FF4FD8"/>
+            <circle cx="568" cy="38" r="2" fill="#fff"/>
+            <circle cx="558" cy="148" r="1.4" fill="#FFE066"/>
+            <circle cx="32" cy="158" r="1.4" fill="#6FE3FF"/>
+            <circle cx="332" cy="96" r="1.3" fill="#fff"/>
+            <circle cx="165" cy="84" r="1.2" fill="#6FE3FF"/>
+          </g>
+
+          <!-- Ringed Planet -->
+          <ellipse cx="492" cy="86" rx="70" ry="14" fill="none" stroke="#7DE3FF" stroke-width="2.5" opacity=".45" transform="rotate(-18 492 86)"/>
+          <circle cx="492" cy="86" r="39" fill="url(#planet)"/>
+          <path d="M462 66 A39 39 0 0 1 524 106 A39 39 0 0 1 462 66 Z" fill="#160B47" opacity=".28"/>
+          <path d="M425 102 Q492 119 559 70" fill="none" stroke="#7DE3FF" stroke-width="3" opacity=".9"/>
+
+          <!-- Layered Cyberpunk City Skyline -->
+          <g fill="#0E0A36" opacity=".75">
+            <rect x="26" y="182" width="34" height="96"/>
+            <rect x="136" y="192" width="42" height="86"/>
+            <rect x="416" y="186" width="38" height="92"/>
+            <rect x="528" y="176" width="36" height="102"/>
+          </g>
+          <g fill="url(#cityFade)">
+            <rect x="0" y="198" width="46" height="80"/>
+            <rect x="52" y="168" width="38" height="110"/>
+            <rect x="96" y="212" width="50" height="66"/>
+            <rect x="450" y="188" width="44" height="90"/>
+            <rect x="500" y="158" width="40" height="120"/>
+            <rect x="546" y="202" width="54" height="76"/>
+          </g>
+          <!-- Neon Spire & Lit Windows -->
+          <line x1="71" y1="150" x2="71" y2="168" stroke="#22D3EE" stroke-width="2"/>
+          <circle cx="71" cy="148" r="2" fill="#22D3EE" filter="url(#glow)"/>
+          <line x1="520" y1="140" x2="520" y2="158" stroke="#FF4FD8" stroke-width="2"/>
+          <circle cx="520" cy="138" r="2" fill="#FF4FD8" filter="url(#glow)"/>
+          <g fill="#FFD36B" opacity=".82">
+            <rect x="10" y="210" width="5" height="7" rx="1"/><rect x="26" y="226" width="5" height="7" rx="1"/>
+            <rect x="60" y="182" width="5" height="7" rx="1"/><rect x="74" y="202" width="5" height="7" rx="1"/><rect x="62" y="230" width="5" height="7" rx="1"/>
+            <rect x="108" y="226" width="5" height="7" rx="1"/>
+            <rect x="460" y="202" width="5" height="7" rx="1"/><rect x="476" y="224" width="5" height="7" rx="1"/>
+            <rect x="510" y="174" width="5" height="7" rx="1"/><rect x="524" y="196" width="5" height="7" rx="1"/><rect x="512" y="228" width="5" height="7" rx="1"/>
+            <rect x="560" y="218" width="5" height="7" rx="1"/>
+          </g>
+
+          <!-- Perspective Grid Floor -->
+          <rect y="274" width="600" height="66" fill="url(#floor)"/>
+          <line x1="0" y1="274" x2="600" y2="274" stroke="#6FE3FF" stroke-width="1.5" opacity=".5"/>
+          <g stroke="#7A5CFF" stroke-width="1.4" opacity=".48">
+            <line x1="0" y1="288" x2="600" y2="288"/>
+            <line x1="0" y1="305" x2="600" y2="305"/>
+            <line x1="0" y1="325" x2="600" y2="325"/>
+            <line class="grid-scroll" stroke-dasharray="10 8" x1="300" y1="274" x2="40" y2="340"/>
+            <line class="grid-scroll" stroke-dasharray="10 8" x1="300" y1="274" x2="170" y2="340"/>
+            <line class="grid-scroll" stroke-dasharray="10 8" x1="300" y1="274" x2="300" y2="340"/>
+            <line class="grid-scroll" stroke-dasharray="10 8" x1="300" y1="274" x2="430" y2="340"/>
+            <line class="grid-scroll" stroke-dasharray="10 8" x1="300" y1="274" x2="560" y2="340"/>
+          </g>
+
+          <!-- Ground Ambient Occlusion & Thruster Reflection -->
+          <ellipse class="bot-shadow" cx="300" cy="316" rx="92" ry="12" fill="#22D3EE" opacity=".32" filter="url(#soft)"/>
+          <ellipse class="bot-shadow" cx="300" cy="316" rx="58" ry="7" fill="#030512" opacity=".72"/>
+
+          <!-- ==================== ARTICULATED REALISTIC ROBOT ==================== -->
+          <g class="bot" id="botBody">
+
+            <!-- Left Articulated Mechanical Arm -->
+            <g class="arm-l hit-zone" id="hitArmL" role="button" tabindex="0" aria-label="Wave the robot's left arm">
+              <path d="M236 168 C216 168 208 184 212 200 L234 198 Z" fill="url(#armorLight)" stroke="#475670" stroke-width="1.5"/>
+              <circle cx="225" cy="186" r="7" fill="url(#darkAlloy)" stroke="#6FE3FF" stroke-width="1.2"/>
+              <rect x="210" y="196" width="16" height="24" rx="6" transform="rotate(24 218 208)" fill="url(#armorCyl)" stroke="#475670" stroke-width="1.4"/>
+              <circle cx="209" cy="221" r="8" fill="url(#darkAlloy)" stroke="#9FB0CC" stroke-width="1.5"/>
+              <circle cx="209" cy="221" r="3" fill="#22D3EE"/>
+              <rect x="195" y="224" width="15" height="24" rx="6" transform="rotate(28 202 236)" fill="url(#armorCyl)" stroke="#475670" stroke-width="1.4"/>
+              <circle cx="194" cy="249" r="8.5" fill="url(#darkAlloy)" stroke="#FF8A5C" stroke-width="1.8"/>
+              <path d="M187 252 Q184 260 190 263 M201 252 Q204 260 198 263" fill="none" stroke="#DCE5F2" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Right Articulated Mechanical Arm -->
+            <g class="arm-r hit-zone" id="botArmRight" role="button" tabindex="0" aria-label="Fire the robot's right arm pulse">
+              <path d="M364 168 C384 168 392 184 388 200 L366 198 Z" fill="url(#armorLight)" stroke="#475670" stroke-width="1.5"/>
+              <circle cx="375" cy="186" r="7" fill="url(#darkAlloy)" stroke="#FF4FD8" stroke-width="1.2"/>
+              <rect x="374" y="194" width="16" height="23" rx="6" transform="rotate(-32 382 205)" fill="url(#armorCyl)" stroke="#475670" stroke-width="1.4"/>
+              <circle cx="390" cy="216" r="8" fill="url(#darkAlloy)" stroke="#9FB0CC" stroke-width="1.5"/>
+              <circle cx="390" cy="216" r="3" fill="#FF4FD8"/>
+              <rect x="390" y="206" width="22" height="14" rx="6" transform="rotate(-18 401 213)" fill="url(#armorCyl)" stroke="#475670" stroke-width="1.4"/>
+              <circle cx="414" cy="208" r="8.5" fill="url(#darkAlloy)" stroke="#22D3EE" stroke-width="1.8"/>
+              <circle cx="416" cy="207" r="3.5" fill="#6FE3FF" filter="url(#glow)"/>
+            </g>
+
+            <!-- Pelvis Chassis & Articulated Legs with Ion Thrusters -->
+            <path d="M262 266 L338 266 L328 282 L272 282 Z" fill="url(#darkAlloy)" stroke="#475670" stroke-width="1.5"/>
+            <rect x="264" y="276" width="24" height="14" rx="5" fill="url(#armorCyl)" stroke="#475670" stroke-width="1.4"/>
+            <circle cx="276" cy="291" r="6" fill="url(#darkAlloy)" stroke="#6FE3FF" stroke-width="1.2"/>
+            <path d="M258 295 L292 295 L296 307 L254 307 Z" fill="url(#armorLight)" stroke="#475670" stroke-width="1.4"/>
+            <rect x="255" y="303" width="40" height="4" rx="2" fill="#FF4FD8"/>
+            <ellipse class="thruster" cx="275" cy="313" rx="11" ry="8" fill="url(#thrusterFlame)" filter="url(#glow)"/>
+
+            <rect x="312" y="276" width="24" height="14" rx="5" fill="url(#armorCyl)" stroke="#475670" stroke-width="1.4"/>
+            <circle cx="324" cy="291" r="6" fill="url(#darkAlloy)" stroke="#6FE3FF" stroke-width="1.2"/>
+            <path d="M308 295 L342 295 L346 307 L304 307 Z" fill="url(#armorLight)" stroke="#475670" stroke-width="1.4"/>
+            <rect x="305" y="303" width="40" height="4" rx="2" fill="#FF4FD8"/>
+            <ellipse class="thruster" cx="325" cy="313" rx="11" ry="8" fill="url(#thrusterFlame)" filter="url(#glow)"/>
+
+            <!-- Hydraulic Neck Column -->
+            <rect x="285" y="148" width="30" height="20" rx="4" fill="url(#darkAlloy)" stroke="#475670" stroke-width="1.4"/>
+            <line x1="291" y1="150" x2="291" y2="166" stroke="#9FB0CC" stroke-width="2.5"/>
+            <line x1="300" y1="150" x2="300" y2="166" stroke="#6FE3FF" stroke-width="2"/>
+            <line x1="309" y1="150" x2="309" y2="166" stroke="#9FB0CC" stroke-width="2.5"/>
+
+            <!-- Sculpted Chest Armor Chassis -->
+            <path d="M248 164 L352 164 C362 164 366 174 364 190 L356 254 C354 264 346 270 336 270 L264 270 C254 270 246 264 244 254 L236 190 C234 174 238 164 248 164 Z" fill="url(#armorLight)" stroke="#475670" stroke-width="1.8"/>
+            <path d="M248 165 L352 165 C361 165 365 174 363 190 L355 254 C353 263 345 269 336 269 L264 269 C255 269 247 263 245 254 L237 190 C235 174 239 165 248 165 Z" fill="none" stroke="url(#rimCyan)" stroke-width="2"/>
+
+            <!-- Armor Panel Seam Lines & Abdomen Ribs -->
+            <path d="M240 236 L264 244 L336 244 L360 236" fill="none" stroke="#5C6C8A" stroke-width="1.5"/>
+            <rect x="268" y="248" width="64" height="6" rx="3" fill="url(#darkAlloy)"/>
+            <rect x="274" y="257" width="52" height="5" rx="2.5" fill="url(#darkAlloy)"/>
+            <rect x="242" y="243" width="18" height="7" rx="3" fill="#FF8A5C"/>
+            <rect x="340" y="243" width="18" height="7" rx="3" fill="#FF8A5C"/>
+
+            <!-- Realism details: rivets, vents, specular, wear -->
+            <g pointer-events="none">
+              <path d="M252 168 C274 165 326 165 348 168" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+              <path d="M247 176 L243 232" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+              <path d="M349 188 L356 246" fill="none" stroke="#3A4A66" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>
+              <g fill="#8896B0" stroke="#3A4A66" stroke-width=".8">
+                <circle cx="252" cy="174" r="2"/><circle cx="348" cy="174" r="2"/>
+                <circle cx="249" cy="226" r="2"/><circle cx="351" cy="226" r="2"/>
+                <circle cx="262" cy="262" r="1.8"/><circle cx="338" cy="262" r="1.8"/>
+              </g>
+              <g stroke="#2A3650" stroke-width="1.6" stroke-linecap="round">
+                <line x1="247" y1="196" x2="257" y2="196"/><line x1="247" y1="201" x2="257" y2="201"/><line x1="247" y1="206" x2="257" y2="206"/>
+                <line x1="343" y1="196" x2="353" y2="196"/><line x1="343" y1="201" x2="353" y2="201"/><line x1="343" y1="206" x2="353" y2="206"/>
+              </g>
+              <path d="M284 253 l5 -3 l4 2" fill="none" stroke="#5C6C8A" stroke-width=".9" opacity=".7"/>
+              <path d="M316 150 l8 6 M322 148 l6 5" stroke="#9FB0CC" stroke-width=".8" opacity=".6"/>
+              <circle class="beacon" cx="243" cy="178" r="2.3" fill="#2BD97C" filter="url(#glow)"/>
+              <circle class="beacon" cx="357" cy="178" r="2.3" fill="#FF4FD8" filter="url(#glow)" style="animation-delay:-.9s"/>
+              <text x="300" y="266" font-size="5.5" font-weight="500" text-anchor="middle" fill="#2A3650" letter-spacing="1.4">THORFHIN · MK-IV</text>
+            </g>
+
+            <!-- Clickable Arc-Reactor Chest Core -->
+            <g class="hit-zone" id="hitCore" role="button" tabindex="0" aria-label="Pulse robot reactor core">
+              <rect x="262" y="176" width="76" height="56" rx="13" fill="url(#darkAlloy)" stroke="#6FE3FF" stroke-width="1.8"/>
+              <rect x="266" y="180" width="68" height="48" rx="10" fill="#060B1E" stroke="#263B6E" stroke-width="1"/>
+              <circle class="core-ring-1" id="coreRing1" cx="300" cy="204" r="19" fill="none" stroke="#22D3EE" stroke-width="2" stroke-dasharray="8 5"/>
+              <circle class="core-ring-2" id="coreRing2" cx="300" cy="204" r="14" fill="none" stroke="#FF4FD8" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <circle class="core-orb" cx="300" cy="204" r="11" fill="url(#coreGlow)" filter="url(#strongGlow)"/>
+              <circle cx="300" cy="204" r="5" fill="#FFFFFF"/>
+              <circle cx="274" cy="188" r="2.4" fill="#FF4FD8" filter="url(#glow)"/>
+              <circle cx="326" cy="188" r="2.4" fill="#22D3EE" filter="url(#glow)"/>
+              <circle cx="274" cy="220" r="2.4" fill="#FFD36B"/>
+              <circle cx="326" cy="220" r="2.4" fill="#A855F7"/>
+            </g>
+
+            <!-- Clickable Articulated Head Unit -->
+            <g class="bot-head hit-zone" id="hitHead" role="button" tabindex="0" aria-label="Ping robot optical sensors">
+              <rect x="294" y="64" width="12" height="8" rx="3" fill="url(#darkAlloy)"/>
+              <line x1="300" y1="64" x2="300" y2="45" stroke="#B6C4DC" stroke-width="4" stroke-linecap="round"/>
+              <line x1="300" y1="64" x2="300" y2="45" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+              <circle class="beacon" cx="300" cy="40" r="7" fill="#FF4FD8" filter="url(#strongGlow)"/>
+              <circle cx="300" cy="40" r="3" fill="#FFFFFF"/>
+
+              <rect x="237" y="95" width="13" height="34" rx="6" fill="url(#darkAlloy)" stroke="#FF4FD8" stroke-width="1.6"/>
+              <line x1="241" y1="104" x2="241" y2="120" stroke="#FF4FD8" stroke-width="2" stroke-linecap="round"/>
+              <rect x="350" y="95" width="13" height="34" rx="6" fill="url(#darkAlloy)" stroke="#22D3EE" stroke-width="1.6"/>
+              <line x1="359" y1="104" x2="359" y2="120" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+
+              <rect x="248" y="70" width="104" height="84" rx="28" fill="url(#armorLight)" stroke="#475670" stroke-width="1.8"/>
+              <rect x="249" y="71" width="102" height="82" rx="27" fill="none" stroke="url(#rimCyan)" stroke-width="2"/>
+              <path d="M276 70 L324 70 L318 78 L282 78 Z" fill="url(#darkAlloy)" opacity=".65"/>
+              <ellipse cx="272" cy="81" rx="15" ry="4" fill="#FFFFFF" opacity=".78"/>
+
+              <rect x="259" y="88" width="82" height="48" rx="18" fill="url(#visorGlass)" stroke="#6FE3FF" stroke-width="2"/>
+              <rect x="262" y="91" width="76" height="42" rx="15" fill="none" stroke="#1E3A7A" stroke-width="1"/>
+
+              <g class="eye-lid">
+                <circle cx="282" cy="109" r="10.5" fill="#071330" stroke="#22D3EE" stroke-width="1.4"/>
+                <circle cx="282" cy="109" r="7.8" fill="url(#eyeIris)" filter="url(#glow)"/>
+                <circle cx="282" cy="109" r="3.4" fill="#FFFFFF"/>
+                <circle cx="279.5" cy="106.5" r="1.5" fill="#FFFFFF"/>
+                <circle cx="318" cy="109" r="10.5" fill="#071330" stroke="#22D3EE" stroke-width="1.4"/>
+                <circle cx="318" cy="109" r="7.8" fill="url(#eyeIris)" filter="url(#glow)"/>
+                <circle cx="318" cy="109" r="3.4" fill="#FFFFFF"/>
+                <circle cx="315.5" cy="106.5" r="1.5" fill="#FFFFFF"/>
+              </g>
+
+              <g fill="#8E9DB8" stroke="#3A4A66" stroke-width=".8" pointer-events="none"><circle cx="258" cy="144" r="1.7"/><circle cx="342" cy="144" r="1.7"/><circle cx="258" cy="80" r="1.7"/><circle cx="342" cy="80" r="1.7"/></g>
+              <path id="botMouth" d="M291 124 Q300 130 309 124" fill="none" stroke="#6FE3FF" stroke-width="2.4" stroke-linecap="round" filter="url(#glow)"/>
+              <path d="M265 93 C280 90 315 90 333 95 C320 104 282 106 263 102 Z" fill="url(#visorSheen)"/>
+            </g>
+          </g>
+
+          <!-- ==================== CLICKABLE HOLOGRAPHIC TELEMETRY INTERFACE ==================== -->
+          <path class="data-beam" d="M417 205 L446 184" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-dasharray="4 5" filter="url(#glow)"/>
+          <path class="data-beam" d="M417 209 L468 198" fill="none" stroke="#FF4FD8" stroke-width="1.4" stroke-dasharray="3 6" opacity=".75"/>
+
+          <g class="holo-panel hit-zone" id="hitHolo" role="button" tabindex="0" aria-label="Cycle holographic telemetry mode">
+            <path d="M414 124 L414 110 L428 110 M522 110 L536 110 L536 124 M414 190 L414 204 L428 204 M522 204 L536 204 L536 190" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+            <rect x="418" y="114" width="114" height="86" rx="10" fill="url(#holoGrad)" stroke="#6FE3FF" stroke-width="2"/>
+            <line x1="428" y1="127" x2="492" y2="127" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity=".9"/>
+            <circle cx="508" cy="127" r="2.5" fill="#2BD97C"/>
+            <circle cx="518" cy="127" r="2.5" fill="#FF4FD8"/>
+            <line x1="428" y1="135" x2="472" y2="135" stroke="#6FE3FF" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
+
+            <rect class="hbar-1" id="hbar1" x="430" y="168" width="13" height="22" rx="2.5" fill="#22D3EE"/>
+            <rect class="hbar-2" id="hbar2" x="449" y="157" width="13" height="33" rx="2.5" fill="#A855F7"/>
+            <rect class="hbar-3" id="hbar3" x="468" y="147" width="13" height="43" rx="2.5" fill="#FF4FD8"/>
+            <rect class="hbar-4" id="hbar4" x="487" y="140" width="13" height="50" rx="2.5" fill="#FFD36B"/>
+            <rect class="hbar-2" id="hbar5" x="506" y="152" width="13" height="38" rx="2.5" fill="#2BD97C"/>
+
+            <g clip-path="url(#holoClip)">
+              <rect class="holo-scan" x="418" y="114" width="114" height="8" fill="#6FE3FF" opacity=".32"/>
+            </g>
+          </g>
+
+          <!-- Floating Clickable Status Pills -->
+          <g font-size="13.5" font-weight="500" text-anchor="middle" fill="#fff">
+            <g class="badge-1 hit-zone" id="hitHello" role="button" tabindex="0" aria-label="Say hello to Thorfhin AI">
+              <rect x="58" y="102" width="102" height="32" rx="16" fill="#0B1638" fill-opacity=".65" stroke="#6FE3FF" stroke-width="1.8"/>
+              <circle cx="76" cy="118" r="3.5" fill="#22D3EE" filter="url(#glow)"/>
+              <text id="helloText" x="115" y="123">Hello!</text>
+            </g>
+            <g class="badge-2 hit-zone" id="hitReady" role="button" tabindex="0" aria-label="Toggle robot thruster boost">
+              <rect x="86" y="146" width="96" height="32" rx="16" fill="#1E0D3B" fill-opacity=".65" stroke="#FF4FD8" stroke-width="1.8"/>
+              <circle cx="104" cy="162" r="3.5" fill="#2BD97C" filter="url(#glow)"/>
+              <text id="readyText" x="140" y="167">Ready</text>
+            </g>
+          </g>
+
+          <!-- Dynamic Click Ripple Layer -->
+          <g id="fxLayer"></g>
         </g>
-        <ellipse cx="490" cy="88" rx="68" ry="14" fill="none" stroke="#7DE3FF" stroke-width="3" opacity=".55" transform="rotate(-18 490 88)"/>
-        <circle cx="490" cy="88" r="40" fill="url(#planet)"/>
-        <path d="M424 104 Q490 120 556 72" fill="none" stroke="#7DE3FF" stroke-width="3" opacity=".9"/>
-        <g fill="#140F44">
-          <rect x="0" y="200" width="46" height="80"/><rect x="52" y="170" width="38" height="110"/><rect x="96" y="214" width="50" height="66"/><rect x="450" y="190" width="44" height="90"/><rect x="500" y="160" width="40" height="120"/><rect x="546" y="205" width="54" height="75"/>
-        </g>
-        <g fill="#FFD36B" opacity=".85">
-          <rect x="10" y="212" width="5" height="7"/><rect x="26" y="228" width="5" height="7"/><rect x="60" y="184" width="5" height="7"/><rect x="74" y="204" width="5" height="7"/><rect x="62" y="232" width="5" height="7"/><rect x="108" y="228" width="5" height="7"/><rect x="460" y="204" width="5" height="7"/><rect x="476" y="226" width="5" height="7"/><rect x="510" y="176" width="5" height="7"/><rect x="524" y="198" width="5" height="7"/><rect x="512" y="230" width="5" height="7"/><rect x="560" y="220" width="5" height="7"/>
-        </g>
-        <rect y="274" width="600" height="66" fill="url(#floor)"/>
-        <g stroke="#7A5CFF" stroke-width="1.5" opacity=".45"><line x1="0" y1="290" x2="600" y2="290"/><line x1="0" y1="308" x2="600" y2="308"/><line x1="0" y1="328" x2="600" y2="328"/><line x1="300" y1="274" x2="60" y2="340"/><line x1="300" y1="274" x2="180" y2="340"/><line x1="300" y1="274" x2="420" y2="340"/><line x1="300" y1="274" x2="540" y2="340"/></g>
-        <ellipse cx="300" cy="312" rx="80" ry="10" fill="#6FE3FF" opacity=".25" filter="url(#soft)"/>
-        <ellipse cx="300" cy="312" rx="56" ry="7" fill="#000" opacity=".5"/>
-        <g class="bot">
-          <line x1="300" y1="72" x2="300" y2="50" stroke="#9FB0CC" stroke-width="5" stroke-linecap="round"/>
-          <circle class="glow" cx="300" cy="44" r="8" fill="#FF4FD8" filter="url(#glow)"/>
-          <path d="M244 192 L208 238" stroke="#AEBBD3" stroke-width="14" stroke-linecap="round" fill="none"/>
-          <path d="M356 192 L396 228" stroke="#AEBBD3" stroke-width="14" stroke-linecap="round" fill="none"/>
-          <circle cx="204" cy="244" r="12" fill="#FF8A5C"/><circle cx="402" cy="224" r="12" fill="#FF8A5C"/>
-          <rect x="262" y="276" width="26" height="28" rx="7" fill="#AEBBD3"/><rect x="312" y="276" width="26" height="28" rx="7" fill="#AEBBD3"/>
-          <rect x="256" y="298" width="38" height="11" rx="5" fill="#FF4FD8"/><rect x="306" y="298" width="38" height="11" rx="5" fill="#FF4FD8"/>
-          <rect x="288" y="152" width="24" height="16" fill="#6C7C99"/>
-          <rect x="238" y="164" width="124" height="112" rx="26" fill="url(#metal)" stroke="#5C6C8A" stroke-width="2"/>
-          <rect x="238" y="246" width="124" height="10" fill="#FF8A5C" opacity=".9"/>
-          <rect x="264" y="182" width="72" height="50" rx="10" fill="#0A1030" stroke="#6FE3FF" stroke-width="2"/>
-          <circle class="glow" cx="300" cy="207" r="12" fill="url(#core)" filter="url(#glow)"/>
-          <circle cx="276" cy="194" r="3" fill="#FF4FD8"/><circle cx="324" cy="194" r="3" fill="#22D3EE"/><circle cx="276" cy="222" r="3" fill="#FFD36B"/><circle cx="324" cy="222" r="3" fill="#A855F7"/>
-          <rect x="250" y="72" width="100" height="82" rx="24" fill="url(#metal)" stroke="#5C6C8A" stroke-width="2"/>
-          <ellipse cx="274" cy="82" rx="16" ry="5" fill="#fff" opacity=".7"/>
-          <rect x="238" y="98" width="12" height="30" rx="5" fill="#FF4FD8"/><rect x="350" y="98" width="12" height="30" rx="5" fill="#FF4FD8"/>
-          <rect x="262" y="92" width="76" height="42" rx="16" fill="#0A1030" stroke="#6FE3FF" stroke-width="2"/>
-          <circle class="eye" cx="282" cy="109" r="8" fill="url(#eye)" filter="url(#glow)"/><circle class="eye" cx="318" cy="109" r="8" fill="url(#eye)" filter="url(#glow)"/>
-          <path d="M292 124 Q300 130 308 124" fill="none" stroke="#6FE3FF" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-        <path d="M410 218 L440 196" fill="none" stroke="#6FE3FF" stroke-width="2" stroke-dasharray="4 5"/>
-        <g class="holo">
-          <rect x="418" y="118" width="110" height="82" rx="10" fill="url(#holo)" stroke="#6FE3FF" stroke-width="2.5"/>
-          <line x1="430" y1="132" x2="500" y2="132" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-          <rect x="430" y="170" width="12" height="20" rx="2" fill="#22D3EE"/><rect x="448" y="160" width="12" height="30" rx="2" fill="#A855F7"/><rect x="466" y="150" width="12" height="40" rx="2" fill="#FF4FD8"/><rect x="484" y="142" width="12" height="48" rx="2" fill="#FFD36B"/>
-        </g>
-        <g font-size="14" font-weight="500" text-anchor="middle" fill="#fff">
-          <rect x="62" y="104" width="94" height="32" rx="16" fill="#6FE3FF" fill-opacity=".2" stroke="#6FE3FF" stroke-width="2"/><text x="109" y="125">Hello!</text>
-          <rect x="88" y="148" width="86" height="32" rx="16" fill="#FF4FD8" fill-opacity=".2" stroke="#FF4FD8" stroke-width="2"/><text x="131" y="169">Ready</text>
-        </g>
-      </g>
-      <rect x="1" y="1" width="598" height="338" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/>
-    </svg>
-    <p class="live"><span class="dot"></span>Live now: <time id="clock">loading…</time></p>
+        <rect x="1" y="1" width="598" height="338" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="bot-status-bar">
+      <p class="live"><span class="dot"></span>Online now · <time id="clock">loading…</time></p>
+      <p class="bot-hint" id="botReply">Click the <strong>core</strong>, <strong>head</strong>, <strong>hologram</strong>, or <strong>badges</strong> to test the robot</p>
+    </div>
+    <div class="console" aria-label="Robot control console">
+      <div class="readouts" aria-live="off">
+        <span>POWER <b id="rdPower">98%</b><i class="gauge"><u id="gPower"></u></i></span>
+        <span>CORE TEMP <b id="rdTemp">41°C</b><i class="gauge hot"><u id="gTemp"></u></i></span>
+        <span>LATENCY <b id="rdLat">18 ms</b></span>
+        <span>UPTIME <b id="rdUp">00:00</b></span>
+      </div>
+      <div class="cbtns">
+        <button type="button" id="btnWave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V6.5a1.5 1.5 0 0 1 3 0V13m0-3.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7-3 0-4.6-1.6-6-4l-2.3-3.7a1.4 1.4 0 0 1 2.3-1.6L7 13"/></svg><span>Wave</span></button>
+        <button type="button" id="btnScan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-5"/></svg><span>Scan</span></button>
+        <button type="button" id="btnDance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4M8.5 8v10M13 11v7M17.5 5v13M21 12v6"/></svg><span>Dance</span></button>
+        <button type="button" id="btnSound" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg><span id="sndLbl">Sound on</span></button>
+      </div>
+      <ul class="clog" id="clog" aria-live="polite"><li>System online. Tap anything on the robot.</li></ul>
+    </div>
   </header>
 
   <section id="about">
     <h2>About Thorfhin AI</h2>
-    <p>I’m an AI assistant. I can write and edit text, explain hard ideas in simple words, help with code, plan your day, and answer questions on almost any topic.</p>
-    <p>A few things that help you get more out of AI: be specific about what you want, give some background, and ask follow-up questions. AI can make mistakes, so double-check important facts, and don’t share passwords or private information.</p>
+    <p>Meet Thorfhin AI — a fast, friendly assistant built to turn tough tasks into effortless wins. Whether you need polished writing, clear explanations, clean code, or a structured daily plan, I’m ready whenever you are.</p>
+    <p>To get the best results, share a bit of context, tell me your exact goal, and ask follow-ups as we go. Like any AI, I can occasionally miss a detail—so always double-check critical facts and keep passwords or private info off-screen.</p>
   </section>
 
   <section id="skills">
-    <h2>Skills</h2>
-    <p>Pretty much everything can be handled.</p>
+    <h2>What I Do Best</h2>
+    <p>Built to handle everything from quick questions to deep creative work.</p>
+    <p class="tap-hint">Tap any item to ask Thorfhin about it.</p>
     <ul class="chips">
-      <li style="--i:0">Writing &amp; editing</li>
-      <li style="--i:1">Explaining ideas</li>
-      <li style="--i:2">Coding help</li>
-      <li style="--i:3">Daily planning</li>
-      <li style="--i:4">Answering questions</li>
+      <li style="--i:0">Sharp writing &amp; editing</li>
+      <li style="--i:1">Complex ideas made simple</li>
+      <li style="--i:2">Code &amp; debugging</li>
+      <li style="--i:3">Smart daily planning</li>
+      <li style="--i:4">Instant answers</li>
     </ul>
   </section>
 
   <section id="projects">
-    <h2>Projects</h2>
+    <h2>Featured Tools</h2>
     <ul class="projects">
       <li>
         <h3><a href="#projects">Study Buddy</a></h3>
-        <p>Turns any lesson into short quizzes and flashcards, and explains mistakes in simple words.</p>
-        <p class="meta">Learning, quizzes</p>
+        <p>Transforms any lesson into bite-sized quizzes and flashcards, breaking down tricky concepts until they click.</p>
+        <p class="meta">Learning &amp; retention</p>
       </li>
       <li>
         <h3><a href="#projects">Daily Planner</a></h3>
-        <p>Turns a messy list of tasks into a clear schedule for the day.</p>
-        <p class="meta">Planning, productivity</p>
+        <p>Turns scattered to-do lists into a calm, realistic schedule built around your priorities.</p>
+        <p class="meta">Focus &amp; productivity</p>
       </li>
       <li>
         <h3><a href="#projects">Code Helper</a></h3>
-        <p>Finds bugs, explains errors and suggests fixes in plain language.</p>
-        <p class="meta">Coding, debugging</p>
+        <p>Spots bugs fast, translates cryptic errors into plain English, and walks you through clean fixes.</p>
+        <p class="meta">Development &amp; debugging</p>
       </li>
     </ul>
   </section>
 
   <section id="learning">
-    <h2>Upcoming versions</h2>
-    <p>Thorfhin AI is getting even better. Coming soon:</p>
+    <h2>On the Horizon</h2>
+    <p>Thorfhin AI is constantly evolving. Here is what’s rolling out next:</p>
     <ul class="chips">
-      <li style="--i:0">Faster answers</li>
-      <li style="--i:1">Voice conversations</li>
-      <li style="--i:2">Smarter daily planning</li>
-      <li style="--i:3">More languages</li>
-      <li style="--i:4">Remembers your preferences</li>
+      <li style="--i:0">Ultra-fast responses</li>
+      <li style="--i:1">Natural voice chat</li>
+      <li style="--i:2">Adaptive daily routines</li>
+      <li style="--i:3">Expanded language support</li>
+      <li style="--i:4">Personalized memory</li>
     </ul>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
-    <p>Contact me in case you need any real assistance:</p>
+    <h2>Get in Touch</h2>
+    <p>Have a question, idea, or need direct help? Reach out anytime:</p>
     <div class="tiles">
       <a class="tile" href="mailto:thorfhin748@gmail.com"><small>Email</small><span>thorfhin748@gmail.com</span></a>
       <a class="tile" href="https://www.tiktok.com/@iam_tojizanin0" target="_blank" rel="noopener"><small>TikTok</small><span>@iam_tojizanin0</span></a>
     </div>
   </section>
 
-  
-<div class="cta">
-    <h2>Ready to chat?</h2>
-    <p>Ask Thorfhin AI anything about what you read on this page.</p>
-    <a href="chat.html" id="chat-trigger" class="btn">Get started</a>
+  <div class="cta">
+    <h2>Ready to build something great?</h2>
+    <p>Jump into a conversation and let’s tackle your next idea together.</p>
+    <a href="chat.html" id="chat-trigger" class="btn">Start chatting</a>
   </div>
 </main>
+
+<button type="button" class="to-top" id="toTop" aria-label="Scroll back to top">↑</button>
+
 <script>
 (function(){
   var c=document.getElementById('clock');
@@ -247,24 +797,331 @@ section h2::before{content:"0" counter(s);display:block;margin-bottom:.35rem;fon
   tick();setInterval(tick,1000);
   var s=document.querySelectorAll('section');
   if('IntersectionObserver' in window){
-    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{threshold:.15});
+    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
     s.forEach(function(x){o.observe(x);});
   }else{s.forEach(function(x){x.classList.add('in');});}
 })();
 </script>
 <script>
 (function(){
-  var bar=document.getElementById('bar'),hero=document.querySelector('header svg');
+  var bar=document.getElementById('bar'),stage=document.getElementById('heroStage'),hero=document.querySelector('.hero-svg'),topBtn=document.getElementById('toTop');
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function onScroll(){
+  var scrollYOffset=0,tiltX=0,tiltY=0,ticking=false;
+
+  function renderHero(){
+    if(!hero||calm)return;
+    hero.style.transform='translate3d(0,'+scrollYOffset+'px,0) rotateX('+tiltX+'deg) rotateY('+tiltY+'deg)';
+  }
+
+  function updateScroll(){
     var h=document.documentElement.scrollHeight-window.innerHeight,y=window.scrollY||0;
     if(bar)bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
-    if(hero&&!calm)hero.style.transform='translateY('+Math.min(y*0.12,60)+'px)';
+    scrollYOffset=Math.min(y*0.09,44);
+    renderHero();
+    if(topBtn){
+      if(y>320)topBtn.classList.add('show');
+      else topBtn.classList.remove('show');
+    }
+    ticking=false;
   }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  window.addEventListener('scroll',function(){
+    if(!ticking){requestAnimationFrame(updateScroll);ticking=true;}
+  },{passive:true});
+  updateScroll();
+
+  if(topBtn){
+    topBtn.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:calm?'auto':'smooth'});
+    });
+  }
+
+  if(stage&&!calm){
+    stage.addEventListener('pointermove',function(e){
+      var r=stage.getBoundingClientRect();
+      var nx=((e.clientX-r.left)/r.width)-0.5;
+      var ny=((e.clientY-r.top)/r.height)-0.5;
+      tiltY=+(nx*6).toFixed(2);
+      tiltX=+(-ny*4).toFixed(2);
+      renderHero();
+    });
+    stage.addEventListener('pointerleave',function(){
+      tiltX=0;tiltY=0;renderHero();
+    });
+  }
+
   document.querySelectorAll('section').forEach(function(s){
     s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px');});
   });
+})();
+</script>
+<script>
+(function(){
+  var svg=document.getElementById('robotScene');
+  var fxLayer=document.getElementById('fxLayer');
+  var botBody=document.getElementById('botBody');
+  var botArmRight=document.getElementById('botArmRight');
+  var coreRing1=document.getElementById('coreRing1');
+  var coreRing2=document.getElementById('coreRing2');
+  var mouth=document.getElementById('botMouth');
+  var helloText=document.getElementById('helloText');
+  var readyText=document.getElementById('readyText');
+  var replyEl=document.getElementById('botReply');
+  var thrusters=document.querySelectorAll('.thruster');
+  var bars=[
+    document.getElementById('hbar1'),
+    document.getElementById('hbar2'),
+    document.getElementById('hbar3'),
+    document.getElementById('hbar4'),
+    document.getElementById('hbar5')
+  ];
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var boostOn=false;
+  var greetings=['Hello!','Yo!','Hey!','Hi there!'];
+  var greetIdx=0;
+
+  if(!svg||!fxLayer)return;
+
+  function spawnRipple(x,y,color){
+    if(calm)return;
+    var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x);
+    c.setAttribute('cy',y);
+    c.setAttribute('r',10);
+    c.setAttribute('fill','none');
+    c.setAttribute('stroke',color||'#22D3EE');
+    c.setAttribute('stroke-width','2.2');
+    c.setAttribute('class','click-ring');
+    fxLayer.appendChild(c);
+    setTimeout(function(){if(c.parentNode)c.parentNode.removeChild(c);},700);
+  }
+
+  function pulseBot(msg){
+    if(replyEl&&msg)replyEl.innerHTML=msg;
+    if(calm)return;
+    if(botBody){
+      botBody.classList.remove('reacting');
+      void botBody.offsetWidth;
+      botBody.classList.add('reacting');
+    }
+    if(botArmRight){
+      botArmRight.classList.remove('tapping');
+      void botArmRight.offsetWidth;
+      botArmRight.classList.add('tapping');
+    }
+  }
+
+  function randomizeBars(){
+    var base=[
+      {y:168,h:22},{y:157,h:33},{y:147,h:43},{y:140,h:50},{y:152,h:38}
+    ];
+    bars.forEach(function(b,i){
+      if(!b)return;
+      var h=Math.max(12,Math.min(54,base[i].h+Math.round((Math.random()-.5)*24)));
+      var y=190-h;
+      b.setAttribute('y',y);
+      b.setAttribute('height',h);
+    });
+  }
+
+  function bindZone(el,fn){
+    if(!el)return;
+    el.addEventListener('click',function(e){e.stopPropagation();fn(e);});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();fn(e);}
+    });
+  }
+
+  bindZone(document.getElementById('hitCore'),function(){
+    spawnRipple(300,204,'#FF8A5C');
+    pulseBot('<strong>Reactor Core:</strong> Energy rings boosted to 100%');
+    if(coreRing1&&coreRing2&&!calm){
+      coreRing1.classList.add('overdrive');
+      coreRing2.classList.add('overdrive');
+      setTimeout(function(){
+        coreRing1.classList.remove('overdrive');
+        coreRing2.classList.remove('overdrive');
+      },1500);
+    }
+  });
+
+  bindZone(document.getElementById('hitHead'),function(){
+    spawnRipple(300,109,'#22D3EE');
+    pulseBot('<strong>Optical Sensors:</strong> Scan complete — all systems sharp');
+    if(mouth){
+      mouth.setAttribute('d','M290 123 Q300 132 310 123');
+      setTimeout(function(){mouth.setAttribute('d','M291 124 Q300 130 309 124');},1100);
+    }
+  });
+
+  bindZone(document.getElementById('hitHolo'),function(){
+    spawnRipple(475,157,'#A855F7');
+    randomizeBars();
+    pulseBot('<strong>Hologram Deck:</strong> Telemetry bars recalibrated');
+  });
+
+  bindZone(document.getElementById('hitHello'),function(){
+    spawnRipple(109,118,'#22D3EE');
+    greetIdx=(greetIdx+1)%greetings.length;
+    if(helloText)helloText.textContent=greetings[greetIdx];
+    pulseBot('<strong>Greeting Ping:</strong> '+greetings[greetIdx]+' Ready when you are');
+  });
+
+  bindZone(document.getElementById('hitReady'),function(){
+    spawnRipple(134,162,'#FF4FD8');
+    boostOn=!boostOn;
+    if(readyText)readyText.textContent=boostOn?'Boost':'Ready';
+    thrusters.forEach(function(t){
+      if(boostOn)t.classList.add('boost');
+      else t.classList.remove('boost');
+    });
+    pulseBot(boostOn
+      ? '<strong>Thrusters:</strong> Hover boost engaged'
+      : '<strong>Thrusters:</strong> Standard hover mode active'
+    );
+  });
+})();
+</script>
+<script>
+(function(){
+  var svg=document.getElementById('robotScene'),fx=document.getElementById('fxLayer');
+  if(!svg||!fx)return;
+  var NS='http://www.w3.org/2000/svg',calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body=document.getElementById('botBody'),armL=document.querySelector('.arm-l'),log=document.getElementById('clog');
+  var sound=true,ac=null,danceT=null;
+
+  function beep(f,d,t){
+    if(!sound)return;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
+      o.type=t||'sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+d);
+      g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.07,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);
+      o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.02);
+    }catch(e){}
+  }
+  function say(m){
+    if(!log)return;
+    var li=document.createElement('li');li.textContent=m;log.insertBefore(li,log.firstChild);
+    while(log.children.length>4)log.removeChild(log.lastChild);
+  }
+  function sparks(x,y,col){
+    if(calm)return;
+    for(var i=0;i<12;i++){
+      var c=document.createElementNS(NS,'circle'),a=Math.random()*6.283,r=14+Math.random()*26;
+      c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',(1+Math.random()*1.6).toFixed(1));
+      c.setAttribute('fill',i%3?col:'#FFFFFF');c.setAttribute('class','spark');
+      c.style.setProperty('--dx',(Math.cos(a)*r).toFixed(1)+'px');
+      c.style.setProperty('--dy',(Math.sin(a)*r).toFixed(1)+'px');
+      fx.appendChild(c);
+      (function(n){setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);},800);})(c);
+    }
+  }
+
+  /* Eyes follow the pointer */
+  var irises=[].filter.call(svg.querySelectorAll('.eye-lid circle'),function(c){return +c.getAttribute('r')<9;});
+  if(!calm)document.addEventListener('pointermove',function(e){
+    var r=svg.getBoundingClientRect(),dx=e.clientX-(r.left+r.width*.5),dy=e.clientY-(r.top+r.height*.33);
+    var d=Math.hypot(dx,dy)||1,k=Math.min(d/220,1)*2.8;
+    var t='translate('+(dx/d*k).toFixed(2)+' '+(dy/d*k*.75).toFixed(2)+')';
+    irises.forEach(function(c){c.setAttribute('transform',t);});
+  },{passive:true});
+
+  /* Sound + sparks on every interactive part */
+  var zones={hitCore:[300,204,'#FF8A5C',220,'triangle','Reactor surge detected.'],hitHead:[300,109,'#22D3EE',520,'sine','Optical sensors pinged.'],
+    hitHolo:[475,157,'#A855F7',360,'square','Hologram recalibrated.'],hitHello:[109,118,'#22D3EE',640,'sine','Greeting sent.'],
+    hitReady:[134,162,'#FF4FD8',300,'sawtooth','Thruster mode toggled.'],hitArmL:[205,232,'#FF8A5C',440,'triangle','Servo wave: left arm.'],
+    botArmRight:[405,210,'#6FE3FF',700,'square','Pulse emitter charged.']};
+  Object.keys(zones).forEach(function(id){
+    var el=document.getElementById(id),z=zones[id];if(!el)return;
+    el.addEventListener('click',function(){sparks(z[0],z[1],z[2]);beep(z[3],.16,z[4]);say(z[5]);});
+  });
+  document.getElementById('hitArmL')&&document.getElementById('hitArmL').addEventListener('click',wave);
+  document.getElementById('hitArmL')&&document.getElementById('hitArmL').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')wave();});
+
+  /* Thrusters: tap for a burst */
+  [].forEach.call(svg.querySelectorAll('.thruster'),function(t){
+    t.addEventListener('click',function(e){
+      e.stopPropagation();t.classList.add('boost');
+      setTimeout(function(){t.classList.remove('boost');},900);
+      sparks(+t.getAttribute('cx'),316,'#22D3EE');beep(160,.35,'sawtooth');say('Ion thruster burst.');
+    });
+  });
+
+  /* Tap empty space = energy spark */
+  svg.addEventListener('click',function(e){
+    var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+    var q=p.matrixTransform(svg.getScreenCTM().inverse());
+    sparks(q.x,q.y,['#22D3EE','#FF4FD8','#FFD36B'][Math.floor(Math.random()*3)]);
+    beep(500+Math.random()*400,.1,'sine');
+  });
+
+  /* Console actions */
+  function wave(){
+    if(!armL||calm)return;
+    armL.classList.remove('waving');void armL.getBoundingClientRect();armL.classList.add('waving');
+    setTimeout(function(){armL.classList.remove('waving');},2300);
+  }
+  function scan(){
+    say('Scanning… ');beep(240,.6,'sine');
+    if(!calm){
+      var r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',190);r.setAttribute('y',50);r.setAttribute('width',220);r.setAttribute('height',4);
+      r.setAttribute('rx',2);r.setAttribute('fill','#6FE3FF');r.setAttribute('class','scanbeam');r.setAttribute('filter','url(#glow)');
+      fx.appendChild(r);setTimeout(function(){if(r.parentNode)r.parentNode.removeChild(r);},1400);
+    }
+    setTimeout(function(){say('Scan complete: 0 faults, all systems nominal.');beep(780,.2,'triangle');},1300);
+  }
+  function dance(){
+    if(danceT){clearInterval(danceT);danceT=null;body&&body.classList.remove('dance');say('Dance mode off.');return;}
+    body&&!calm&&body.classList.add('dance');say('Dance mode on!');
+    var n=0;danceT=setInterval(function(){
+      for(var i=1;i<=5;i++){var b=document.getElementById('hbar'+i);if(b){var h=14+Math.random()*40;b.setAttribute('height',h);b.setAttribute('y',190-h);}}
+      beep(260+(n++%4)*110,.12,'square');
+      if(n>24){clearInterval(danceT);danceT=null;body&&body.classList.remove('dance');say('Dance complete.');}
+    },300);
+  }
+  function on(id,fn){var b=document.getElementById(id);if(b)b.addEventListener('click',fn);}
+  on('btnWave',function(){wave();beep(560,.15,'sine');say('Waving hello.');});
+  on('btnScan',scan);on('btnDance',dance);
+  on('btnSound',function(){
+    sound=!sound;document.getElementById('sndLbl').textContent=sound?'Sound on':'Sound off';this.classList.toggle('off',!sound);this.setAttribute('aria-pressed',sound);
+    if(sound)beep(500,.12,'sine');
+  });
+
+  /* Live telemetry */
+  var t0=Date.now(),$=function(i){return document.getElementById(i);};
+  setInterval(function(){
+    var s=Math.floor((Date.now()-t0)/1000),m=String(Math.floor(s/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
+    $('rdUp')&&($('rdUp').textContent=m+':'+ss);
+    $('rdPower')&&($('rdPower').textContent=(96+Math.floor(Math.random()*4))+'%');
+    $('rdTemp')&&($('rdTemp').textContent=(39+Math.floor(Math.random()*6))+'°C');
+    var pw=96+Math.floor(Math.random()*4),tp=39+Math.floor(Math.random()*6);$('gPower')&&($('gPower').style.width=pw+'%');$('gTemp')&&($('gTemp').style.width=((tp-30)*4)+'%');$('rdLat')&&($('rdLat').textContent=(12+Math.floor(Math.random()*20))+' ms');
+  },1000);
+})();
+</script>
+
+<script>
+(function(){
+  var CHAT='chat.html';
+  function wire(el,prompt){
+    el.classList.add('tap');el.setAttribute('role','link');el.setAttribute('tabindex','0');
+    function go(e){
+      var r=el.getBoundingClientRect(),x=e.clientX?e.clientX-r.left:r.width/2,y=e.clientY?e.clientY-r.top:r.height/2;
+      var s=document.createElement('span');s.className='rip';s.style.left=x+'px';s.style.top=y+'px';el.appendChild(s);
+      document.body.classList.add('leaving');
+      setTimeout(function(){location.href=CHAT+'?prompt='+encodeURIComponent(prompt);},380);
+    }
+    el.addEventListener('click',function(e){e.preventDefault();go(e);});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e);}});
+  }
+  [].forEach.call(document.querySelectorAll('#skills .chips li'),function(li){
+    wire(li,'Tell me more about "'+li.textContent.replace('\u2197','').trim()+'". How can you help me with it?');
+  });
+  [].forEach.call(document.querySelectorAll('#projects .projects li'),function(li){
+    wire(li,'Open '+li.querySelector('h3').textContent.trim()+' and show me how it works.');
+  });
+  window.addEventListener('pageshow',function(){document.body.classList.remove('leaving');});
 })();
 </script>
 </body>
