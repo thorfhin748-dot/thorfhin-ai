@@ -1391,6 +1391,46 @@ header h1{
   to{opacity:1;transform:translateY(0)}
 }
 
+
+.msg-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+
+.msg-action-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--muted);
+  font:500 0.76rem/1.2 "IBM Plex Sans",sans-serif;
+  cursor:pointer;
+  transition:background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.msg-action-btn:hover{
+  background:var(--hover);
+  color:var(--ink);
+  border-color:var(--accent);
+}
+
+.msg-action-btn.copied{
+  color:var(--accent);
+  border-color:var(--accent);
+  background:var(--active);
+}
+
+#send-btn.stopping{
+  background:#ef4444;
+  color:#ffffff;
+}
+
 /* Mobile Responsive */
 #sidebarBackdrop{
   display:none;
@@ -2852,6 +2892,81 @@ function updateStageMode() {
   }
 }
 
+function triggerImageDownload(imageUrl, filename = "thorfhin-ai-image.png") {
+  if (!imageUrl) return;
+  const a = document.createElement("a");
+  a.href = imageUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function copyTextToClipboard(text, btnEl) {
+  if (!text) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    if (btnEl) {
+      const prevHtml = btnEl.innerHTML;
+      btnEl.classList.add("copied");
+      btnEl.textContent = "Copied!";
+      setTimeout(() => {
+        btnEl.classList.remove("copied");
+        btnEl.innerHTML = prevHtml;
+      }, 1500);
+    }
+  } catch (e) {
+    console.error("Copy failed:", e);
+  }
+}
+
+async function copyImageToClipboard(imageUrl, btnEl) {
+  if (!imageUrl) return;
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      const res = await fetch(imageUrl);
+      const blob = await res.blob();
+      const pngBlob = blob.type === "image/png" ? blob : await new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth || img.width;
+          canvas.height = img.naturalHeight || img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          canvas.toBlob((b) => resolve(b || blob), "image/png");
+        };
+        img.onerror = () => resolve(blob);
+        img.src = imageUrl;
+      });
+      await navigator.clipboard.write([new ClipboardItem({ [pngBlob.type || "image/png"]: pngBlob })]);
+      if (btnEl) {
+        const prevHtml = btnEl.innerHTML;
+        btnEl.classList.add("copied");
+        btnEl.textContent = "Copied!";
+        setTimeout(() => {
+          btnEl.classList.remove("copied");
+          btnEl.innerHTML = prevHtml;
+        }, 1500);
+      }
+      return;
+    }
+  } catch (e) {
+    console.warn("Image clipboard write fallback:", e);
+  }
+  await copyTextToClipboard(imageUrl, btnEl);
+}
+
 function addMessage(text, sender, imageUrl = null) {
   if (stageEl) stageEl.classList.remove("is-empty");
   const div = document.createElement("div");
@@ -2868,6 +2983,64 @@ function addMessage(text, sender, imageUrl = null) {
     img.alt = "Thorfhin AI media";
     div.appendChild(img);
   }
+
+  if (sender === "bot" && (text || imageUrl)) {
+    const actionsBar = document.createElement("div");
+    actionsBar.className = "msg-actions";
+
+    if (text) {
+      const copyTextBtn = document.createElement("button");
+      copyTextBtn.type = "button";
+      copyTextBtn.className = "msg-action-btn";
+      copyTextBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>Copy</span>`;
+      copyTextBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        copyTextToClipboard(text, copyTextBtn);
+      });
+      actionsBar.appendChild(copyTextBtn);
+    }
+
+    if (imageUrl) {
+      const copyImgBtn = document.createElement("button");
+      copyImgBtn.type = "button";
+      copyImgBtn.className = "msg-action-btn";
+      copyImgBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>Copy image</span>`;
+      copyImgBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        copyImageToClipboard(imageUrl, copyImgBtn);
+      });
+      actionsBar.appendChild(copyImgBtn);
+
+      const dlImgBtn = document.createElement("button");
+      dlImgBtn.type = "button";
+      dlImgBtn.className = "msg-action-btn";
+      dlImgBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download</span>`;
+      dlImgBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        triggerImageDownload(imageUrl, `thorfhin-ai-${Date.now()}.png`);
+      });
+      actionsBar.appendChild(dlImgBtn);
+    }
+
+    div.appendChild(actionsBar);
+  }
+
   if (messagesEl) {
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -3085,6 +3258,23 @@ localStorage.removeItem("thorfhin_chats_v1");
 renderAccountUI();
 loadChatsForCurrentSession();
 createNewChat();
+/* Populate prompt automatically when arriving from index.html (?prompt=...) */
+(function(){
+  try{
+    var params=new URLSearchParams(window.location.search||'');
+    var incoming=params.get('prompt');
+    if(incoming && incoming.trim() && input){
+      input.value=incoming.trim();
+      input.focus();
+      if(window.history && window.history.replaceState){
+        var cleanUrl=window.location.pathname+(window.location.hash||'');
+        window.history.replaceState({},document.title,cleanUrl);
+      }
+    }
+  }catch(err){
+    console.warn('Could not read incoming prompt parameter:', err);
+  }
+})();
 
 /* Suggestion Clicks */
 document.querySelectorAll(".suggestion-row").forEach((row) => {
@@ -3210,11 +3400,53 @@ if (fileInput) {
   });
 }
 
-/* Form Submission (Chat & Image Worker) */
+/* Form Submission (Chat & Image Worker + Stop Response) */
+const SEND_ICON_HTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
+const STOP_ICON_HTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"></rect></svg>`;
+
+let activeRequestController = null;
+let isGeneratingResponse = false;
+let userStoppedResponse = false;
+
+function setSendButtonMode(stopping) {
+  isGeneratingResponse = stopping;
+  if (!btn) return;
+  btn.disabled = false;
+  if (stopping) {
+    btn.classList.add("stopping");
+    btn.setAttribute("aria-label", "Stop response");
+    btn.setAttribute("title", "Stop response");
+    btn.innerHTML = STOP_ICON_HTML;
+  } else {
+    btn.classList.remove("stopping");
+    btn.setAttribute("aria-label", "Send message");
+    btn.setAttribute("title", "Send");
+    btn.innerHTML = SEND_ICON_HTML;
+  }
+}
+
+if (btn) {
+  btn.addEventListener("click", (e) => {
+    if (!isGeneratingResponse) return;
+    e.preventDefault();
+    e.stopPropagation();
+    userStoppedResponse = true;
+    if (activeRequestController) {
+      activeRequestController.abort();
+    }
+  });
+}
+
 if (form) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     e.stopPropagation();
+
+    if (isGeneratingResponse) {
+      userStoppedResponse = true;
+      if (activeRequestController) activeRequestController.abort();
+      return;
+    }
 
     const userText = input ? input.value.trim() : "";
     if (!userText && !pendingAttachment) return;
@@ -3250,7 +3482,8 @@ if (form) {
     history.push({ role: "user", parts: parts });
     if (input) input.value = "";
     clearPendingAttachment();
-    if (btn) btn.disabled = true;
+    userStoppedResponse = false;
+    setSendButtonMode(true);
 
     const thinkingEl = showThinking();
 
@@ -3260,6 +3493,7 @@ if (form) {
 
       if (shouldGenerateImage) {
         const controller = new AbortController();
+        activeRequestController = controller;
         const timer = setTimeout(() => controller.abort(), 25000);
         try {
           const res = await fetch("https://thorfhin-image-api.thorfhin748.workers.dev/", {
@@ -3301,8 +3535,10 @@ if (form) {
         }
 
         for (let i = 0; i < models.length; i++) {
+          if (userStoppedResponse) break;
           const model = models[i];
           const controller = new AbortController();
+          activeRequestController = controller;
           const timer = setTimeout(() => controller.abort(), 12000);
 
           try {
@@ -3322,8 +3558,12 @@ if (form) {
             if (!isHighDemand) break;
           } catch (fetchErr) {
             clearTimeout(timer);
-            if (i === models.length - 1) throw fetchErr;
+            if (userStoppedResponse || i === models.length - 1) throw fetchErr;
           }
+        }
+
+        if (userStoppedResponse) {
+          throw new DOMException("Aborted by user", "AbortError");
         }
 
         removeThinking(thinkingEl);
@@ -3361,9 +3601,15 @@ if (form) {
       }
     } catch (err) {
       removeThinking(thinkingEl);
-      addMessage("Error connecting to AI. Check your API key or internet connection.", "bot");
+      if (userStoppedResponse || (err && err.name === "AbortError")) {
+        addMessage("Response stopped.", "bot");
+      } else {
+        addMessage("Error connecting to AI. Check your API key or internet connection.", "bot");
+      }
     } finally {
-      if (btn) btn.disabled = false;
+      activeRequestController = null;
+      userStoppedResponse = false;
+      setSendButtonMode(false);
       if (input) input.focus();
     }
   });
