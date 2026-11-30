@@ -584,7 +584,7 @@ header h1{
   font-size:0.84rem;
   font-weight:500;
   cursor:pointer;
-  transition:border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.15s var(--ease);
+  transition:border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.15s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 .pill-link:hover{
@@ -600,6 +600,278 @@ header h1{
 
 .pill-link.accent-btn:hover{
   opacity:0.92;
+}
+
+/* Refined Website-Palette Hover Glows for All Header Pill Buttons */
+.header-right .pill-link{
+  position:relative;
+  isolation:isolate;
+  transition:transform 0.25s var(--ease), color 0.25s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease);
+}
+
+.header-right .pill-link::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:999px;
+  background-size:220% 220%;
+  filter:blur(7px);
+  opacity:0;
+  z-index:-1;
+  transition:opacity 0.32s var(--ease);
+  pointer-events:none;
+}
+
+.header-right .pill-link:hover,
+.header-right .pill-link:focus-visible{
+  transform:translateY(-1px);
+  outline:none;
+}
+
+.header-right .pill-link:hover::before,
+.header-right .pill-link:focus-visible::before{
+  opacity:0.42;
+  animation:thorfhinSoftShift 4.5s ease-in-out infinite;
+}
+
+/* 1. Settings Button: Soft Periwinkle (#7C9BFF) -> Royal Blue (#2F5BEA) */
+#headerVoiceBtn::before,
+#headerSettingsBtn::before{
+  background:linear-gradient(120deg, rgba(124,155,255,0.55), rgba(47,91,234,0.45), rgba(124,155,255,0.55));
+}
+#headerVoiceBtn:hover,
+#headerVoiceBtn:focus-visible,
+#headerSettingsBtn:hover,
+#headerSettingsBtn:focus-visible{
+  background:var(--surface);
+  animation:glowSettingsShift 4.5s ease-in-out infinite;
+}
+
+/* 2. Talk with Thorfhin Button: Royal Blue (#2F5BEA) <-> Signature Magenta (#FF4FD8) */
+#talkWithThorfhinBtn::before{
+  background:linear-gradient(120deg, rgba(47,91,234,0.55), rgba(255,79,216,0.48), rgba(124,155,255,0.55));
+}
+#talkWithThorfhinBtn:hover,
+#talkWithThorfhinBtn:focus-visible{
+  background:var(--surface);
+  animation:glowTalkShift 4.5s ease-in-out infinite;
+}
+
+/* 3. Sign in Button: Soft Indigo (#5872E8) <-> Gentle Pink-Violet (#C86CE6) */
+#headerSignInBtn::before{
+  background:linear-gradient(120deg, rgba(124,155,255,0.6), rgba(200,108,230,0.48), rgba(47,91,234,0.55));
+}
+#headerSignInBtn:hover,
+#headerSignInBtn:focus-visible{
+  opacity:1;
+  animation:glowSignInShift 4.5s ease-in-out infinite;
+}
+
+/* 4. Home Link Button: Subtle Ice-Blue (#7C9BFF) <-> Deep Slate-Blue (#2F5BEA) */
+.header-right a.pill-link::before{
+  background:linear-gradient(120deg, rgba(124,155,255,0.45), rgba(88,114,232,0.40), rgba(124,155,255,0.45));
+}
+.header-right a.pill-link:hover,
+.header-right a.pill-link:focus-visible{
+  background:var(--surface);
+  animation:glowHomeShift 4.5s ease-in-out infinite;
+}
+
+@keyframes thorfhinSoftShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@keyframes glowSettingsShift{
+  0%,100%{
+    border-color:rgba(124,155,255,0.75);
+    box-shadow:0 0 10px rgba(124,155,255,0.28), 0 0 18px rgba(47,91,234,0.18);
+  }
+  50%{
+    border-color:rgba(47,91,234,0.85);
+    box-shadow:0 0 12px rgba(47,91,234,0.34), 0 0 20px rgba(124,155,255,0.20);
+  }
+}
+
+@keyframes glowTalkShift{
+  0%,100%{
+    border-color:rgba(47,91,234,0.85);
+    box-shadow:0 0 11px rgba(47,91,234,0.34), 0 0 20px rgba(124,155,255,0.20);
+  }
+  50%{
+    border-color:rgba(255,79,216,0.78);
+    box-shadow:0 0 11px rgba(255,79,216,0.30), 0 0 20px rgba(124,155,255,0.18);
+  }
+}
+
+@keyframes glowSignInShift{
+  0%,100%{
+    border-color:rgba(124,155,255,0.9);
+    box-shadow:0 0 11px rgba(124,155,255,0.36), 0 0 20px rgba(47,91,234,0.24);
+  }
+  50%{
+    border-color:rgba(214,114,234,0.85);
+    box-shadow:0 0 11px rgba(214,114,234,0.32), 0 0 20px rgba(124,155,255,0.22);
+  }
+}
+
+@keyframes glowHomeShift{
+  0%,100%{
+    border-color:rgba(124,155,255,0.65);
+    box-shadow:0 0 9px rgba(124,155,255,0.24), 0 0 16px rgba(47,91,234,0.14);
+  }
+  50%{
+    border-color:rgba(88,114,232,0.75);
+    box-shadow:0 0 10px rgba(88,114,232,0.28), 0 0 18px rgba(124,155,255,0.16);
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .header-right .pill-link:hover,
+  .header-right .pill-link:focus-visible,
+  .header-right .pill-link:hover::before,
+  .header-right .pill-link:focus-visible::before{
+    animation:none;
+  }
+}
+
+/* In-Chat Active Call Banner */
+.in-call-banner{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  max-width:48rem;
+  width:calc(100% - 40px);
+  margin:0 auto 10px;
+  padding:10px 16px;
+  border-radius:18px;
+  background:var(--surface);
+  border:1px solid var(--accent);
+  box-shadow:var(--shadow);
+  animation:fadeSlideDown 0.22s var(--ease);
+  transition:box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.in-call-banner.active{
+  display:flex;
+}
+
+.in-call-banner-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+.call-live-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 0 4px rgba(34,197,94,0.2);
+  flex-shrink:0;
+}
+
+.in-call-banner-title{
+  font-weight:600;
+  font-size:0.9rem;
+  color:var(--ink);
+}
+
+.in-call-banner-sub{
+  font-size:0.78rem;
+  color:var(--muted);
+}
+
+/* Speaking Glow on Banner, Pulse Indicator & Composer Card */
+.in-call-banner.thorfhin-speaking{
+  border-color:#FF4FD8;
+  box-shadow:0 0 0 3px rgba(255,79,216,0.24), 0 0 24px rgba(255,79,216,0.38);
+}
+
+.in-call-banner.thorfhin-speaking .call-live-dot{
+  background:#FF4FD8;
+  animation:speakingPulseGlow 0.85s infinite ease-in-out;
+}
+
+.composer-card.thorfhin-speaking{
+  border-color:#FF4FD8;
+  animation:composerSpeakGlow 1.1s infinite ease-in-out;
+}
+
+@keyframes speakingPulseGlow{
+  0%,100%{
+    transform:scale(1);
+    box-shadow:0 0 0 4px rgba(255,79,216,0.24), 0 0 12px rgba(255,79,216,0.65);
+  }
+  50%{
+    transform:scale(1.25);
+    box-shadow:0 0 0 8px rgba(255,79,216,0.14), 0 0 20px rgba(255,79,216,0.9);
+  }
+}
+
+@keyframes composerSpeakGlow{
+  0%,100%{
+    box-shadow:0 0 0 2px rgba(255,79,216,0.22), 0 0 18px rgba(255,79,216,0.28);
+  }
+  50%{
+    box-shadow:0 0 0 4px rgba(255,79,216,0.32), 0 0 28px rgba(255,79,216,0.45);
+  }
+}
+
+/* Composer Call Bar (Replaces Send Form During Active Call) */
+.composer-call-bar{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 10px 8px 14px;
+  border-radius:999px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  flex-wrap:wrap;
+  animation:fadeIn 0.18s var(--ease);
+}
+
+.composer-card.is-in-call .composer-call-bar{
+  display:flex;
+}
+
+.composer-card.is-in-call #chat-form,
+.composer-card.is-in-call .voice-listening-bar,
+.composer-card.is-in-call #attachmentPreview{
+  display:none !important;
+}
+
+.composer-call-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:0.88rem;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.composer-call-actions{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* Call Status Feed Message */
+.msg.call-status-msg{
+  align-self:center;
+  max-width:92%;
+  padding:7px 14px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:0.82rem;
+  font-weight:500;
 }
 
 /* Stage Container */
@@ -870,8 +1142,16 @@ header h1{
   animation:popIn 0.2s var(--ease);
 }
 
-#modelSelect{
-  appearance:none;
+.model-picker{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+}
+
+.model-trigger{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
   background:transparent;
   border:1px solid transparent;
   color:var(--muted);
@@ -880,12 +1160,105 @@ header h1{
   border-radius:999px;
   cursor:pointer;
   outline:none;
-  transition:background 0.2s var(--ease), color 0.2s var(--ease);
+  transition:background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-#modelSelect:hover{
+.model-trigger:hover,
+.model-picker.open .model-trigger{
   background:var(--hover);
   color:var(--ink);
+  border-color:rgba(124,155,255,0.45);
+  box-shadow:0 0 10px rgba(47,91,234,0.18);
+}
+
+.model-chevron{
+  transition:transform 0.24s var(--ease);
+  opacity:0.85;
+}
+
+.model-picker.open .model-chevron{
+  transform:rotate(180deg);
+}
+
+.model-popover{
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 8px);
+  min-width:190px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:6px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  z-index:95;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px) scale(0.96);
+  transform-origin:bottom right;
+  transition:opacity 0.22s var(--ease), transform 0.22s var(--ease), visibility 0.22s;
+  pointer-events:none;
+}
+
+.model-picker.open .model-popover{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+
+.model-option{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 12px;
+  border:none;
+  border-radius:11px;
+  background:transparent;
+  color:var(--ink);
+  font:500 0.85rem/1.2 "IBM Plex Sans",sans-serif;
+  text-align:left;
+  cursor:pointer;
+  transition:background 0.18s var(--ease), color 0.18s var(--ease), transform 0.16s var(--ease);
+}
+
+.model-option:hover{
+  background:var(--hover);
+  transform:translateX(2px);
+}
+
+.model-option.selected{
+  background:var(--active);
+  color:var(--accent);
+  font-weight:600;
+}
+
+.model-opt-meta{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.model-opt-sub{
+  font-size:0.72rem;
+  font-weight:400;
+  color:var(--muted);
+}
+
+.model-check{
+  opacity:0;
+  color:var(--accent);
+  transition:opacity 0.18s var(--ease), transform 0.18s var(--ease);
+  transform:scale(0.8);
+}
+
+.model-option.selected .model-check{
+  opacity:1;
+  transform:scale(1);
 }
 
 #micBtn{
@@ -1391,7 +1764,6 @@ header h1{
   to{opacity:1;transform:translateY(0)}
 }
 
-
 .msg-actions{
   display:flex;
   align-items:center;
@@ -1474,6 +1846,311 @@ header h1{
     border-right:none;
     border-bottom:1px solid var(--line);
   }
+}
+
+/* Inline Voice Listening Pill Bar */
+.voice-listening-bar{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:6px 8px 6px 14px;
+  border-radius:999px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  min-height:46px;
+  animation:fadeIn 0.18s var(--ease);
+}
+
+.composer-card.is-voice-listening .voice-listening-bar{
+  display:flex;
+}
+
+.composer-card.is-voice-listening #chat-form{
+  display:none;
+}
+
+.composer-card.is-voice-listening #attachmentPreview{
+  display:none;
+}
+
+.voice-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  flex:1;
+}
+
+.voice-plus-icon{
+  color:var(--muted);
+  font-size:1.25rem;
+  font-weight:400;
+  line-height:1;
+  flex-shrink:0;
+}
+
+.voice-status-text{
+  font-style:italic;
+  color:var(--muted);
+  font-size:0.96rem;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.voice-status-text.has-transcript{
+  font-style:normal;
+  color:var(--ink);
+}
+
+.voice-wave-dots{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+  padding:0 4px;
+}
+
+.voice-wave-dots span{
+  width:3.5px;
+  height:3.5px;
+  border-radius:50%;
+  background:var(--muted);
+  opacity:0.45;
+  animation:voiceDotPulse 1.2s infinite ease-in-out;
+}
+
+.voice-wave-dots span:nth-child(2){animation-delay:0.08s}
+.voice-wave-dots span:nth-child(3){animation-delay:0.16s}
+.voice-wave-dots span:nth-child(4){animation-delay:0.24s}
+.voice-wave-dots span:nth-child(5){animation-delay:0.32s}
+.voice-wave-dots span:nth-child(6){animation-delay:0.40s}
+.voice-wave-dots span:nth-child(7){animation-delay:0.48s}
+.voice-wave-dots span:nth-child(8){animation-delay:0.56s}
+
+@keyframes voiceDotPulse{
+  0%,100%{transform:translateY(0);opacity:0.35}
+  50%{transform:translateY(-2.5px);opacity:0.95}
+}
+
+.voice-right{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+
+.voice-cancel-btn{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:none;
+  background:var(--hover);
+  color:var(--muted);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background 0.16s var(--ease), color 0.16s var(--ease), transform 0.14s var(--ease);
+}
+
+.voice-cancel-btn:hover{
+  background:rgba(239,68,68,0.14);
+  color:#ef4444;
+}
+
+.voice-confirm-btn{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1.5px solid var(--accent);
+  background:var(--active);
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 0 0 2px rgba(47,91,234,0.14);
+  transition:background 0.16s var(--ease), transform 0.14s var(--ease);
+}
+
+.voice-confirm-btn:hover{
+  background:var(--accent);
+  color:var(--bg);
+}
+
+.voice-confirm-btn:active,
+.voice-cancel-btn:active{
+  transform:scale(0.93);
+}
+
+/* Read Aloud Active Button */
+.msg-action-btn.speaking{
+  color:var(--accent);
+  border-color:var(--accent);
+  background:var(--active);
+}
+
+/* Live Talk / Call with Thorfhin Modal */
+.call-modal-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(7,12,24,0.72);
+  backdrop-filter:blur(10px);
+  z-index:140;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.call-modal-backdrop.open{
+  display:flex;
+  animation:fadeIn 0.22s var(--ease);
+}
+
+.call-card{
+  width:100%;
+  max-width:440px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:16px;
+  animation:popIn 0.25s var(--ease);
+}
+
+.call-top-row{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.call-title-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+}
+
+.call-title{
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-size:1.15rem;
+  font-weight:800;
+  margin:0;
+}
+
+.call-voice-tag{
+  font-size:0.78rem;
+  color:var(--muted);
+}
+
+.call-orb-wrap{
+  position:relative;
+  width:128px;
+  height:128px;
+  display:grid;
+  place-items:center;
+  margin:6px 0;
+}
+
+.call-orb{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#FF4FD8);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  box-shadow:0 12px 32px rgba(47,91,234,0.35);
+  transition:transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.call-orb-wrap.listening .call-orb{
+  animation:callPulseListen 1.4s infinite ease-in-out;
+  box-shadow:0 0 0 12px rgba(47,91,234,0.16), 0 12px 32px rgba(47,91,234,0.45);
+}
+
+.call-orb-wrap.speaking .call-orb{
+  animation:callPulseSpeak 0.7s infinite ease-in-out;
+  box-shadow:0 0 0 14px rgba(255,79,216,0.18), 0 12px 36px rgba(255,79,216,0.45);
+}
+
+@keyframes callPulseListen{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+
+@keyframes callPulseSpeak{
+  0%,100%{transform:scale(0.98)}
+  50%{transform:scale(1.13)}
+}
+
+.call-state-label{
+  font-size:0.95rem;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.call-transcript-box{
+  width:100%;
+  max-height:150px;
+  overflow-y:auto;
+  padding:12px 14px;
+  border-radius:16px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  text-align:left;
+  font-size:0.86rem;
+  line-height:1.5;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.call-line-user{
+  color:var(--accent);
+  font-weight:500;
+}
+
+.call-line-ai{
+  color:var(--ink);
+}
+
+.call-controls{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.call-end-btn{
+  padding:10px 18px;
+  border-radius:999px;
+  border:none;
+  background:#ef4444;
+  color:#fff;
+  font:600 0.88rem/1.2 "IBM Plex Sans",sans-serif;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:opacity 0.18s var(--ease), transform 0.15s var(--ease);
+}
+
+.call-end-btn:hover{
+  opacity:0.92;
+  transform:scale(1.03);
 }
 </style>
 </head>
@@ -1596,6 +2273,15 @@ header h1{
       </div>
 
       <div class="header-right">
+        <button type="button" class="pill-link" id="headerVoiceBtn" title="Sound &amp; Voice Settings">
+          <span>Settings</span>
+        </button>
+        <button type="button" class="pill-link" id="talkWithThorfhinBtn" title="Talk live with Thorfhin AI">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Talk with Thorfhin</span>
+        </button>
         <button type="button" class="pill-link" id="headerSettingsBtn" style="display:none">⚙ Settings</button>
         <button type="button" class="pill-link accent-btn" id="headerSignInBtn">Sign in</button>
         <a href="./index.html" class="pill-link">← Home</a>
@@ -1617,6 +2303,18 @@ header h1{
       <!-- Messages Feed -->
       <div id="messages"></div>
 
+      <!-- In-Chat Active Call Banner -->
+      <div class="in-call-banner" id="inChatCallBanner" role="status" aria-live="polite">
+        <div class="in-call-banner-left">
+          <span class="call-live-dot" id="inChatCallPulse" aria-hidden="true"></span>
+          <div>
+            <div class="in-call-banner-title">In call with Thorfhin</div>
+            <div class="in-call-banner-sub" id="inChatCallSub">Listening to you...</div>
+          </div>
+        </div>
+        <button type="button" class="call-end-btn" id="bannerEndCallBtn" title="End call">End Call</button>
+      </div>
+
       <!-- Composer Card + Suggestions -->
       <div class="composer-area">
         <div id="plusMenu" role="menu">
@@ -1636,7 +2334,43 @@ header h1{
           </button>
         </div>
 
-        <div class="composer-card">
+        <div class="composer-card" id="composerCard">
+          <!-- Active Call Bar Replacing Send Form -->
+          <div class="composer-call-bar" id="composerCallBar" role="region" aria-label="Active call controls">
+            <div class="composer-call-status">
+              <span class="call-live-dot" id="composerCallPulse" aria-hidden="true"></span>
+              <span id="composerCallStatusText">In call with Thorfhin</span>
+            </div>
+            <div class="composer-call-actions">
+              <button type="button" class="pill-link" id="barToggleMicBtn">🎙 Mute Mic</button>
+              <button type="button" class="pill-link" id="barStopSpeakBtn">⏹ Stop Speaking</button>
+              <button type="button" class="call-end-btn" id="barEndCallBtn">End Call</button>
+            </div>
+          </div>
+
+          <div class="voice-listening-bar" id="voiceListeningBar" role="region" aria-label="Voice input listening">
+            <div class="voice-left">
+              <span class="voice-plus-icon" aria-hidden="true">+</span>
+              <span class="voice-status-text" id="voiceStatusText">Listening...</span>
+            </div>
+            <div class="voice-wave-dots" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="voice-right">
+              <button type="button" class="voice-cancel-btn" id="voiceCancelBtn" title="Cancel voice input" aria-label="Cancel voice input">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="voice-confirm-btn" id="voiceConfirmBtn" title="Use transcribed text" aria-label="Confirm voice input">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
           <div id="attachmentPreview">
             <span id="attachmentLabel"></span>
             <button type="button" id="clearAttachmentBtn">Remove</button>
@@ -1656,11 +2390,48 @@ header h1{
               </div>
 
               <div class="toolbar-right">
-                <select id="modelSelect" aria-label="Select model">
-                  <option value="auto">Auto ▾</option>
-                  <option value="fast">Fast ▾</option>
-                  <option value="pro">Pro ▾</option>
-                </select>
+                <div class="model-picker" id="modelPicker">
+                  <select id="modelSelect" aria-hidden="true" tabindex="-1" hidden>
+                    <option value="auto">Auto</option>
+                    <option value="fast">Fast</option>
+                    <option value="pro">Pro</option>
+                  </select>
+                  <button type="button" class="model-trigger" id="modelTriggerBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select model">
+                    <span id="modelTriggerLabel">Auto</span>
+                    <svg class="model-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div class="model-popover" id="modelPopover" role="listbox" aria-label="Model modes">
+                    <button type="button" class="model-option selected" role="option" aria-selected="true" data-value="auto" data-label="Auto">
+                      <span class="model-opt-meta">
+                        <span>Auto</span>
+                        <span class="model-opt-sub">Smart model routing</span>
+                      </span>
+                      <svg class="model-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="model-option" role="option" aria-selected="false" data-value="fast" data-label="Fast">
+                      <span class="model-opt-meta">
+                        <span>Fast</span>
+                        <span class="model-opt-sub">Quick everyday answers</span>
+                      </span>
+                      <svg class="model-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="model-option" role="option" aria-selected="false" data-value="pro" data-label="Pro">
+                      <span class="model-opt-meta">
+                        <span>Pro</span>
+                        <span class="model-opt-sub">Deep reasoning &amp; code</span>
+                      </span>
+                      <svg class="model-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
 
                 <button id="micBtn" type="button" aria-label="Voice input" title="Voice input">
                   <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1792,6 +2563,16 @@ header h1{
           <span>Instructions for AI</span>
         </button>
 
+        <button type="button" class="settings-tab-btn" data-tab="voice">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+          <span>Sound Settings</span>
+        </button>
+
         <button type="button" class="settings-tab-btn" data-tab="preferences">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -1854,6 +2635,48 @@ header h1{
             <label class="field-label" for="setCustomInstructions">Custom Instructions for Thorfhin AI</label>
             <textarea class="settings-textarea" id="setCustomInstructions" placeholder="Tell Thorfhin AI how you want it to respond (e.g., 'Always give clean code examples first, keep explanations simple, and call me Toji.')"></textarea>
             <p class="field-hint">Applied automatically to every new chat while you are signed in.</p>
+          </div>
+        </div>
+
+        <!-- Tab: Settings / Voice & Speech Character -->
+        <div class="settings-pane" id="pane-voice">
+          <div class="field-group">
+            <label class="field-label" for="setVoiceCharacter">Thorfhin Voice Character</label>
+            <select class="settings-select" id="setVoiceCharacter">
+              <option value="thorfhin-calm">Thorfhin Calm (Steady &amp; Clear)</option>
+              <option value="thorfhin-energetic">Thorfhin Energetic (Upbeat &amp; Fast)</option>
+              <option value="thorfhin-deep">Thorfhin Deep (Warm &amp; Measured)</option>
+              <option value="thorfhin-bright">Thorfhin Bright (Friendly &amp; Crisp)</option>
+              <option value="thorfhin-mentor">Sensei / Mentor (Wise &amp; Thoughtful)</option>
+              <option value="thorfhin-cyber">Cyber Nova (Futuristic &amp; Sharp)</option>
+              <option value="thorfhin-warrior">Thorfinn Warrior (Bold &amp; Determined)</option>
+              <option value="thorfhin-storyteller">Midnight Storyteller (Soft &amp; Expressive)</option>
+            </select>
+            <p class="field-hint">Shapes Thorfhin's pitch, speed, and matched system voice during Read aloud and live calls.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="setSystemVoiceSelect">Browser / System Voice Engine</label>
+            <select class="settings-select" id="setSystemVoiceSelect">
+              <option value="">Auto-match best voice for character</option>
+            </select>
+            <p class="field-hint">Pick a specific installed voice if your device provides multiple voices.</p>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-text">
+              <span class="toggle-title">Auto-read replies during Talk with Thorfhin</span>
+              <span class="toggle-sub">Automatically speak Thorfhin's answers out loud in voice call mode</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setAutoSpeakCall" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="pill-link" id="previewVoiceBtn">▶ Test selected voice</button>
+            <span class="field-hint" id="voicePreviewStatus"></span>
           </div>
         </div>
 
@@ -1941,6 +2764,62 @@ const input = document.getElementById("prompt");
 const btn = document.getElementById("send-btn");
 const micBtn = document.getElementById("micBtn");
 const modelSelect = document.getElementById("modelSelect");
+const modelPicker = document.getElementById("modelPicker");
+const modelTriggerBtn = document.getElementById("modelTriggerBtn");
+const modelTriggerLabel = document.getElementById("modelTriggerLabel");
+const modelPopover = document.getElementById("modelPopover");
+
+function setSelectedModelValue(val) {
+  const safeVal = ["auto", "fast", "pro"].includes(val) ? val : "auto";
+  if (modelSelect) modelSelect.value = safeVal;
+  if (modelPopover) {
+    modelPopover.querySelectorAll(".model-option").forEach((opt) => {
+      const isMatch = opt.dataset.value === safeVal;
+      opt.classList.toggle("selected", isMatch);
+      opt.setAttribute("aria-selected", isMatch ? "true" : "false");
+      if (isMatch && modelTriggerLabel) {
+        modelTriggerLabel.textContent = opt.dataset.label || "Auto";
+      }
+    });
+  }
+}
+
+function closeModelPicker() {
+  if (modelPicker) modelPicker.classList.remove("open");
+  if (modelTriggerBtn) modelTriggerBtn.setAttribute("aria-expanded", "false");
+}
+
+if (modelTriggerBtn && modelPicker && modelPopover) {
+  modelTriggerBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = modelPicker.classList.toggle("open");
+    modelTriggerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  modelPopover.querySelectorAll(".model-option").forEach((opt) => {
+    opt.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setSelectedModelValue(opt.dataset.value || "auto");
+      closeModelPicker();
+      if (input) input.focus();
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!modelPicker.contains(e.target)) {
+      closeModelPicker();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modelPicker.classList.contains("open")) {
+      closeModelPicker();
+      modelTriggerBtn.focus();
+    }
+  });
+}
 const suggestionsWrap = document.getElementById("suggestionsWrap");
 
 const FIREBASE_CONFIG = {
@@ -2015,7 +2894,6 @@ async function ensureFirebaseAuth() {
   };
 }
 
-// Initialize Firebase App & Google Analytics on load when config is present
 if (hasRealFirebaseConfig()) {
   ensureFirebaseAuth().catch((err) => {
     console.warn("Firebase initialization notice:", err);
@@ -2129,6 +3007,9 @@ const defaultSettings = {
   roleBio: "",
   responseStyle: "balanced",
   customInstructions: "",
+  voiceCharacter: "thorfhin-calm",
+  systemVoiceName: "",
+  autoSpeakCall: true,
   defaultModel: "auto",
   showSuggestions: true,
   saveHistory: true
@@ -2162,7 +3043,7 @@ function applySettingsToUI() {
   const settings = loadSettings();
 
   if (settings.defaultModel && modelSelect) {
-    modelSelect.value = settings.defaultModel;
+    setSelectedModelValue(settings.defaultModel);
   }
 
   if (suggestionsWrap) {
@@ -2176,7 +3057,7 @@ function applySettingsToUI() {
   }
 }
 
-/* Chat Storage (Guest = In-Memory Only, Wiped on Refresh | Logged In = Saved) */
+/* Chat Storage */
 let chats = [];
 let activeChatId = null;
 
@@ -2648,6 +3529,13 @@ function openSettingsModal(e) {
   if (bioEl) bioEl.value = settings.roleBio || "";
   if (styleEl) styleEl.value = settings.responseStyle || "balanced";
   if (instrEl) instrEl.value = settings.customInstructions || "";
+  const voiceCharEl = document.getElementById("setVoiceCharacter");
+  const sysVoiceEl = document.getElementById("setSystemVoiceSelect");
+  const autoSpeakEl = document.getElementById("setAutoSpeakCall");
+  populateSystemVoiceOptions(settings.systemVoiceName || "");
+  if (voiceCharEl) voiceCharEl.value = settings.voiceCharacter || "thorfhin-calm";
+  if (sysVoiceEl) sysVoiceEl.value = settings.systemVoiceName || "";
+  if (autoSpeakEl) autoSpeakEl.checked = settings.autoSpeakCall !== false;
   if (modelEl) modelEl.value = settings.defaultModel || "auto";
   if (suggEl) suggEl.checked = settings.showSuggestions !== false;
   if (saveHistEl) saveHistEl.checked = settings.saveHistory !== false;
@@ -2697,6 +3585,9 @@ if (saveSettingsBtn) {
       roleBio: document.getElementById("setRoleBio") ? document.getElementById("setRoleBio").value.trim() : "",
       responseStyle: document.getElementById("setResponseStyle") ? document.getElementById("setResponseStyle").value : "balanced",
       customInstructions: document.getElementById("setCustomInstructions") ? document.getElementById("setCustomInstructions").value.trim() : "",
+      voiceCharacter: document.getElementById("setVoiceCharacter") ? document.getElementById("setVoiceCharacter").value : "thorfhin-calm",
+      systemVoiceName: document.getElementById("setSystemVoiceSelect") ? document.getElementById("setSystemVoiceSelect").value : "",
+      autoSpeakCall: document.getElementById("setAutoSpeakCall") ? document.getElementById("setAutoSpeakCall").checked : true,
       defaultModel: document.getElementById("setDefaultModel") ? document.getElementById("setDefaultModel").value : "auto",
       showSuggestions: document.getElementById("setShowSuggestions") ? document.getElementById("setShowSuggestions").checked : true,
       saveHistory: document.getElementById("setSaveHistory") ? document.getElementById("setSaveHistory").checked : true
@@ -2757,72 +3648,663 @@ if (clearAllChatsBtn) {
 }
 if (settingsClearBtn) settingsClearBtn.addEventListener("click", clearAllSavedChats);
 
-/* Voice Recognition */
+/* Speech Synthesis, Speaking Glow, In-Chat Call & Inline Listening Pill */
+const VOICE_CHARACTER_PRESETS = {
+  "thorfhin-calm": {
+    label: "Thorfhin Calm",
+    rate: 0.98,
+    pitch: 0.96,
+    volume: 1.0,
+    preferKeywords: ["natural", "google", "daniel", "guy", "ryan", "thomas", "english"]
+  },
+  "thorfhin-energetic": {
+    label: "Thorfhin Energetic",
+    rate: 1.15,
+    pitch: 1.14,
+    volume: 1.0,
+    preferKeywords: ["aria", "jenny", "google", "samantha", "aaron", "english"]
+  },
+  "thorfhin-deep": {
+    label: "Thorfhin Deep",
+    rate: 0.91,
+    pitch: 0.76,
+    volume: 1.0,
+    preferKeywords: ["daniel", "arthur", "george", "david", "mark", "english"]
+  },
+  "thorfhin-bright": {
+    label: "Thorfhin Bright",
+    rate: 1.06,
+    pitch: 1.24,
+    volume: 1.0,
+    preferKeywords: ["google uk english female", "samantha", "victoria", "moira", "english"]
+  },
+  "thorfhin-mentor": {
+    label: "Sensei / Mentor",
+    rate: 0.89,
+    pitch: 0.84,
+    volume: 1.0,
+    preferKeywords: ["george", "arthur", "oliver", "daniel", "uk english male", "english"]
+  },
+  "thorfhin-cyber": {
+    label: "Cyber Nova",
+    rate: 1.10,
+    pitch: 1.05,
+    volume: 1.0,
+    preferKeywords: ["zira", "hazel", "susan", "google us english", "english"]
+  },
+  "thorfhin-warrior": {
+    label: "Thorfinn Warrior",
+    rate: 1.04,
+    pitch: 0.82,
+    volume: 1.0,
+    preferKeywords: ["ryan", "guy", "david", "mark", "alex", "english"]
+  },
+  "thorfhin-storyteller": {
+    label: "Midnight Storyteller",
+    rate: 0.87,
+    pitch: 1.08,
+    volume: 0.96,
+    preferKeywords: ["moira", "fiona", "karen", "samantha", "victoria", "english"]
+  }
+};
+
+function getAvailableVoicesSafe() {
+  if (!("speechSynthesis" in window) || typeof window.speechSynthesis.getVoices !== "function") {
+    return [];
+  }
+  return window.speechSynthesis.getVoices() || [];
+}
+
+function populateSystemVoiceOptions(selectedName = "") {
+  const selectEl = document.getElementById("setSystemVoiceSelect");
+  if (!selectEl) return;
+  const voices = getAvailableVoicesSafe();
+  const prevVal = selectedName || selectEl.value || "";
+  selectEl.innerHTML = '<option value="">Auto-match best voice for character</option>';
+  voices.forEach((v) => {
+    const opt = document.createElement("option");
+    opt.value = v.name;
+    opt.textContent = `${v.name} (${v.lang})`;
+    selectEl.appendChild(opt);
+  });
+  if (prevVal) {
+    selectEl.value = prevVal;
+  }
+}
+
+if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+  window.speechSynthesis.addEventListener("voiceschanged", () => {
+    const saved = loadSettings();
+    populateSystemVoiceOptions(saved.systemVoiceName || "");
+  });
+}
+
+function pickVoiceForSettings(settings) {
+  const voices = getAvailableVoicesSafe();
+  if (!voices.length) return null;
+  if (settings && settings.systemVoiceName) {
+    const exact = voices.find((v) => v.name === settings.systemVoiceName);
+    if (exact) return exact;
+  }
+  const preset = VOICE_CHARACTER_PRESETS[(settings && settings.voiceCharacter) || "thorfhin-calm"] || VOICE_CHARACTER_PRESETS["thorfhin-calm"];
+  const lowerVoices = voices.map((v) => ({ voice: v, hay: `${v.name} ${v.lang}`.toLowerCase() }));
+  for (const kw of preset.preferKeywords) {
+    const match = lowerVoices.find((item) => item.hay.includes(kw));
+    if (match) return match.voice;
+  }
+  return voices.find((v) => (v.lang || "").toLowerCase().startsWith("en")) || voices[0];
+}
+
+const inChatCallBanner = document.getElementById("inChatCallBanner");
+const inChatCallSub = document.getElementById("inChatCallSub");
+const composerCardEl = document.getElementById("composerCard");
+const composerCallStatusText = document.getElementById("composerCallStatusText");
+
+function setThorfhinSpeakingGlow(speaking) {
+  if (inChatCallBanner) {
+    inChatCallBanner.classList.toggle("thorfhin-speaking", Boolean(speaking));
+  }
+  if (composerCardEl) {
+    composerCardEl.classList.toggle("thorfhin-speaking", Boolean(speaking));
+  }
+  if (speaking) {
+    if (inChatCallSub) inChatCallSub.textContent = "Thorfhin is speaking...";
+    if (composerCallStatusText) composerCallStatusText.textContent = "Thorfhin is speaking...";
+  } else if (inVoiceCall) {
+    if (inChatCallSub) inChatCallSub.textContent = callMicMuted ? "Microphone muted" : "Listening to you...";
+    if (composerCallStatusText) composerCallStatusText.textContent = callMicMuted ? "In call · Mic muted" : "In call with Thorfhin";
+  }
+}
+
+let activeReadBtn = null;
+
+function stopSpeaking(updateCallUi = true) {
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (e) {
+      console.warn("speechSynthesis cancel error:", e);
+    }
+  }
+  if (activeReadBtn) {
+    activeReadBtn.classList.remove("speaking");
+    const span = activeReadBtn.querySelector("span");
+    if (span) span.textContent = "Read aloud";
+    activeReadBtn = null;
+  }
+  setThorfhinSpeakingGlow(false);
+  if (updateCallUi) {
+    setCallOrbState("listening");
+  }
+}
+
+function cleanTextForSpeech(rawText) {
+  return String(rawText || "")
+    .replace(/```[\s\S]*?```/g, " Code block omitted. ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/[*#_~]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function speakTextOutLoud(rawText, options = {}) {
+  const spokenText = cleanTextForSpeech(rawText);
+  if (!spokenText || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+    if (typeof options.onEnd === "function") options.onEnd();
+    return;
+  }
+
+  stopSpeaking(false);
+
+  const settings = Object.assign({}, loadSettings());
+  if (options.overrideCharacter) settings.voiceCharacter = options.overrideCharacter;
+  if (typeof options.overrideSystemVoice === "string") settings.systemVoiceName = options.overrideSystemVoice;
+  const preset = VOICE_CHARACTER_PRESETS[settings.voiceCharacter] || VOICE_CHARACTER_PRESETS["thorfhin-calm"];
+  const utterance = new SpeechSynthesisUtterance(spokenText);
+  const chosenVoice = pickVoiceForSettings(settings);
+  if (chosenVoice) utterance.voice = chosenVoice;
+  utterance.rate = preset.rate;
+  utterance.pitch = preset.pitch;
+  utterance.volume = preset.volume;
+
+  if (options.btnEl) {
+    activeReadBtn = options.btnEl;
+    activeReadBtn.classList.add("speaking");
+    const span = activeReadBtn.querySelector("span");
+    if (span) span.textContent = "Stop reading";
+  }
+
+  if (options.isCall || inVoiceCall) {
+    setThorfhinSpeakingGlow(true);
+    setCallOrbState("speaking");
+  }
+
+  let finished = false;
+  const finishOnce = () => {
+    if (finished) return;
+    finished = true;
+    setThorfhinSpeakingGlow(false);
+    if (activeReadBtn === options.btnEl) {
+      options.btnEl.classList.remove("speaking");
+      const span = options.btnEl.querySelector("span");
+      if (span) span.textContent = "Read aloud";
+      activeReadBtn = null;
+    }
+    if (typeof options.onEnd === "function") {
+      options.onEnd();
+    }
+  };
+
+  utterance.onend = finishOnce;
+  utterance.onerror = finishOnce;
+
+  try {
+    window.speechSynthesis.speak(utterance);
+  } catch (err) {
+    console.warn("Speech synthesis speak failed:", err);
+    finishOnce();
+  }
+}
+
+function toggleReadAloud(text, btnEl) {
+  if (activeReadBtn === btnEl) {
+    stopSpeaking(true);
+    return;
+  }
+  speakTextOutLoud(text, { btnEl });
+}
+
+/* Header Settings Button + Preview Voice in Settings */
+const headerVoiceBtn = document.getElementById("headerVoiceBtn");
+if (headerVoiceBtn) {
+  headerVoiceBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openSettingsModal(e);
+    const voiceTab = document.querySelector('.settings-tab-btn[data-tab="voice"]');
+    if (voiceTab) voiceTab.click();
+  });
+}
+
+const previewVoiceBtn = document.getElementById("previewVoiceBtn");
+if (previewVoiceBtn) {
+  previewVoiceBtn.addEventListener("click", () => {
+    const charVal = document.getElementById("setVoiceCharacter") ? document.getElementById("setVoiceCharacter").value : "thorfhin-calm";
+    const sysVal = document.getElementById("setSystemVoiceSelect") ? document.getElementById("setSystemVoiceSelect").value : "";
+    const preset = VOICE_CHARACTER_PRESETS[charVal] || VOICE_CHARACTER_PRESETS["thorfhin-calm"];
+    const statusEl = document.getElementById("voicePreviewStatus");
+    if (statusEl) statusEl.textContent = `Speaking with ${preset.label}...`;
+    speakTextOutLoud(`Hey there, this is ${preset.label} speaking from Thorfhin AI.`, {
+      overrideCharacter: charVal,
+      overrideSystemVoice: sysVal,
+      onEnd: () => {
+        if (statusEl) statusEl.textContent = "";
+      }
+    });
+  });
+}
+
+/* Inline Voice Listening Bar + Speech Recognition */
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voiceStatusText = document.getElementById("voiceStatusText");
+const voiceCancelBtn = document.getElementById("voiceCancelBtn");
+const voiceConfirmBtn = document.getElementById("voiceConfirmBtn");
+
+let inlineTranscriptBuffer = "";
+let isInlineListening = false;
+let inlineRecognition = null;
+
+function stopInlineVoiceListening(clearText = false) {
+  if (clearText) {
+    inlineTranscriptBuffer = "";
+  }
+  if (inlineRecognition) {
+    try { inlineRecognition.abort(); } catch (_) {}
+    try { inlineRecognition.stop(); } catch (_) {}
+  }
+  setInlineVoiceUi(false, "");
+}
+
+function setInlineVoiceUi(active, transcriptText = "") {
+  isInlineListening = active;
+  if (composerCardEl) {
+    composerCardEl.classList.toggle("is-voice-listening", active);
+  }
+  if (micBtn) {
+    micBtn.classList.toggle("listening", active);
+  }
+  if (voiceStatusText) {
+    const clean = (transcriptText || "").trim();
+    if (clean) {
+      voiceStatusText.textContent = clean;
+      voiceStatusText.classList.add("has-transcript");
+    } else {
+      voiceStatusText.textContent = "Listening...";
+      voiceStatusText.classList.remove("has-transcript");
+    }
+  }
+}
 
 if (micBtn && SpeechRecognition) {
-  const recognition = new SpeechRecognition();
-  recognition.lang = "en-US";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  let isListening = false;
+  inlineRecognition = new SpeechRecognition();
+  inlineRecognition.lang = "en-US";
+  inlineRecognition.interimResults = true;
+  inlineRecognition.maxAlternatives = 1;
 
   micBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    if (isListening) {
-      recognition.stop();
-      return;
-    }
+    if (isInlineListening) return;
+    stopSpeaking(true);
+    inlineTranscriptBuffer = "";
+    setInlineVoiceUi(true, "");
     try {
-      recognition.start();
+      inlineRecognition.start();
     } catch (err) {
       console.error("Speech recognition start error:", err);
+      setInlineVoiceUi(false, "");
     }
   });
 
-  recognition.onstart = () => {
-    isListening = true;
-    micBtn.classList.add("listening");
-  };
-
-  recognition.onresult = (event) => {
-    const transcript = event.results[0] && event.results[0][0] ? event.results[0][0].transcript : "";
-    if (transcript && input) {
-      input.value = input.value ? `${input.value} ${transcript}` : transcript;
-      input.focus();
-    }
-  };
-
-  recognition.onerror = (event) => {
-    console.error("Speech recognition error:", event.error);
-  };
-
-  recognition.onend = () => {
-    isListening = false;
-    micBtn.classList.remove("listening");
-  };
-
-  const stopVoiceInput = () => {
-    if (isListening) {
-      try {
-        recognition.stop();
-      } catch (err) {
-        console.error("Speech recognition stop error:", err);
+  inlineRecognition.onresult = (event) => {
+    let combined = "";
+    for (let i = 0; i < event.results.length; i++) {
+      const alt = event.results[i] && event.results[i][0];
+      if (alt && alt.transcript) {
+        combined += (combined ? " " : "") + alt.transcript.trim();
       }
     }
-    isListening = false;
-    micBtn.classList.remove("listening");
+    inlineTranscriptBuffer = combined.trim();
+    setInlineVoiceUi(true, inlineTranscriptBuffer);
   };
 
+  inlineRecognition.onerror = (event) => {
+    console.warn("Speech recognition notice:", event.error);
+    if (!inlineTranscriptBuffer && voiceStatusText) {
+      voiceStatusText.textContent = "Listening... (type or tap ✓ / ✕)";
+    }
+  };
+
+  inlineRecognition.onend = () => {
+    if (isInlineListening && !inlineTranscriptBuffer && voiceStatusText) {
+      voiceStatusText.textContent = "Listening... tap ✓ to keep or ✕ to cancel";
+    }
+  };
+
+  if (voiceCancelBtn) {
+    voiceCancelBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      stopInlineVoiceListening(true);
+      if (input) input.focus();
+    });
+  }
+
+  if (voiceConfirmBtn) {
+    voiceConfirmBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const chosen = (inlineTranscriptBuffer || "").trim();
+      inlineTranscriptBuffer = "";
+      stopInlineVoiceListening(false);
+      if (chosen && input) {
+        input.value = input.value ? `${input.value.trim()} ${chosen}` : chosen;
+      }
+      if (input) input.focus();
+    });
+  }
+
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopVoiceInput();
+    if (document.hidden && isInlineListening) {
+      stopInlineVoiceListening(true);
+    }
   });
 
-  window.addEventListener("pagehide", stopVoiceInput);
+  window.addEventListener("pagehide", () => {
+    stopSpeaking(false);
+    stopInlineVoiceListening(true);
+  });
 } else if (micBtn) {
-  micBtn.style.display = "none";
+  micBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    stopSpeaking(true);
+    inlineTranscriptBuffer = "";
+    setInlineVoiceUi(true, "");
+    if (voiceStatusText) {
+      voiceStatusText.textContent = "Listening... (type note here, then click ✓)";
+      voiceStatusText.classList.add("has-transcript");
+    }
+  });
+  if (voiceCancelBtn) {
+    voiceCancelBtn.addEventListener("click", () => {
+      stopInlineVoiceListening(true);
+      if (input) input.focus();
+    });
+  }
+  if (voiceConfirmBtn) {
+    voiceConfirmBtn.addEventListener("click", () => {
+      stopInlineVoiceListening(false);
+      if (input) input.focus();
+    });
+  }
 }
+
+/* Live "Talk with Thorfhin" In-Chat Call State */
+const talkWithThorfhinBtn = document.getElementById("talkWithThorfhinBtn");
+const bannerEndCallBtn = document.getElementById("bannerEndCallBtn");
+const barToggleMicBtn = document.getElementById("barToggleMicBtn");
+const barStopSpeakBtn = document.getElementById("barStopSpeakBtn");
+const barEndCallBtn = document.getElementById("barEndCallBtn");
+
+let inVoiceCall = false;
+let callMicMuted = false;
+let callRecognition = null;
+let callBusyThinking = false;
+
+function addCallStatusMessage(statusText) {
+  if (!statusText) return;
+  if (stageEl) stageEl.classList.remove("is-empty");
+  const div = document.createElement("div");
+  div.className = "msg call-status-msg";
+  div.textContent = statusText;
+  if (messagesEl) {
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  const currentChat = chats.find((c) => c.id === activeChatId);
+  if (currentChat) {
+    currentChat.messages.push({ sender: "status", text: statusText });
+    saveChats();
+  }
+}
+
+function setCallOrbState(mode) {
+  if (mode === "speaking") {
+    setThorfhinSpeakingGlow(true);
+  } else if (mode === "thinking") {
+    setThorfhinSpeakingGlow(false);
+    if (inChatCallSub) inChatCallSub.textContent = "Thorfhin is thinking...";
+    if (composerCallStatusText) composerCallStatusText.textContent = "Thorfhin is thinking...";
+  } else if (callMicMuted) {
+    setThorfhinSpeakingGlow(false);
+    if (inChatCallSub) inChatCallSub.textContent = "Microphone muted";
+    if (composerCallStatusText) composerCallStatusText.textContent = "In call · Mic muted";
+  } else {
+    setThorfhinSpeakingGlow(false);
+    if (inChatCallSub) inChatCallSub.textContent = "Listening to you...";
+    if (composerCallStatusText) composerCallStatusText.textContent = "In call with Thorfhin";
+  }
+}
+
+async function askThorfhinForCall(spokenPrompt) {
+  if (!spokenPrompt || callBusyThinking || !inVoiceCall) return;
+  callBusyThinking = true;
+  addMessage(spokenPrompt, "user");
+  setCallOrbState("thinking");
+
+  const callHistory = buildSystemHistory().concat([
+    {
+      role: "user",
+      parts: [{ text: "Keep your spoken reply natural, conversational, and concise for a live voice call unless asked for detail." }]
+    },
+    {
+      role: "model",
+      parts: [{ text: "Got it, I will keep my spoken answers clear and natural." }]
+    },
+    {
+      role: "user",
+      parts: [{ text: spokenPrompt }]
+    }
+  ]);
+
+  let replyText = "Sorry, I couldn't hear that clearly. Please try again.";
+  try {
+    const selectedMode = modelSelect ? modelSelect.value : "auto";
+    let models = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"];
+    if (selectedMode === "pro") models = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+    else if (selectedMode === "fast") models = ["gemini-3.5-flash-lite", "gemini-3.6-flash"];
+
+    let data = null;
+    for (let i = 0; i < models.length; i++) {
+      if (!inVoiceCall) break;
+      const res = await fetch("https://thorfhin-all-in-one-api.thorfhin748.workers.dev/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ history: callHistory, model: models[i] })
+      });
+      data = await res.json();
+      const isHighDemand =
+        res.status === 503 ||
+        (data && data.error && data.error.message && data.error.message.toLowerCase().includes("high demand"));
+      if (!isHighDemand) break;
+    }
+
+    replyText =
+      (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) ||
+      replyText;
+  } catch (err) {
+    console.warn("Live call AI fetch failed:", err);
+  }
+
+  callBusyThinking = false;
+  if (!inVoiceCall) return;
+
+  addMessage(replyText, "bot");
+  const currentChat = chats.find((c) => c.id === activeChatId);
+  if (currentChat) {
+    if (currentChat.messages.length <= 2) {
+      currentChat.title = spokenPrompt.slice(0, 34) || "Voice call";
+    }
+    currentChat.messages.push({ sender: "user", text: spokenPrompt });
+    currentChat.messages.push({ sender: "bot", text: replyText });
+    saveChats();
+    renderSidebar();
+  }
+
+  const settings = loadSettings();
+  if (settings.autoSpeakCall !== false) {
+    speakTextOutLoud(replyText, {
+      isCall: true,
+      onEnd: () => {
+        if (inVoiceCall && !callMicMuted) {
+          startCallRecognitionLoop();
+        }
+      }
+    });
+  } else {
+    setCallOrbState("listening");
+    if (!callMicMuted) startCallRecognitionLoop();
+  }
+}
+
+function startCallRecognitionLoop() {
+  if (!inVoiceCall || callMicMuted || callBusyThinking || !SpeechRecognition) {
+    setCallOrbState("listening");
+    return;
+  }
+  try {
+    if (callRecognition) {
+      try { callRecognition.abort(); } catch (_) {}
+    }
+    callRecognition = new SpeechRecognition();
+    callRecognition.lang = "en-US";
+    callRecognition.interimResults = false;
+    callRecognition.maxAlternatives = 1;
+
+    callRecognition.onresult = (event) => {
+      const transcript = event.results[0] && event.results[0][0] ? event.results[0][0].transcript.trim() : "";
+      if (transcript && inVoiceCall) {
+        askThorfhinForCall(transcript);
+      }
+    };
+
+    callRecognition.onerror = (ev) => {
+      if (ev && ev.error !== "no-speech" && ev.error !== "aborted") {
+        console.warn("Call recognition error:", ev.error);
+      }
+    };
+
+    callRecognition.onend = () => {
+      if (inVoiceCall && !callMicMuted && !callBusyThinking && !("speechSynthesis" in window && window.speechSynthesis.speaking)) {
+        setTimeout(() => {
+          if (inVoiceCall && !callMicMuted && !callBusyThinking) {
+            startCallRecognitionLoop();
+          }
+        }, 250);
+      }
+    };
+
+    setCallOrbState("listening");
+    callRecognition.start();
+  } catch (err) {
+    console.warn("Call recognition start error:", err);
+    setCallOrbState("listening");
+  }
+}
+
+function enterInChatCall(e) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  if (inVoiceCall) return;
+  stopInlineVoiceListening(true);
+  stopSpeaking(false);
+
+  inVoiceCall = true;
+  callMicMuted = false;
+  callBusyThinking = false;
+
+  if (barToggleMicBtn) barToggleMicBtn.textContent = "🎙 Mute Mic";
+  if (inChatCallBanner) inChatCallBanner.classList.add("active");
+  if (composerCardEl) composerCardEl.classList.add("is-in-call");
+
+  addCallStatusMessage("Started call with Thorfhin");
+  startCallRecognitionLoop();
+}
+
+function exitInChatCall() {
+  if (!inVoiceCall && !(composerCardEl && composerCardEl.classList.contains("is-in-call"))) return;
+  inVoiceCall = false;
+  callBusyThinking = false;
+  callMicMuted = false;
+
+  if (callRecognition) {
+    try { callRecognition.abort(); } catch (_) {}
+    try { callRecognition.stop(); } catch (_) {}
+    callRecognition = null;
+  }
+  stopInlineVoiceListening(true);
+  stopSpeaking(false);
+
+  if (inChatCallBanner) {
+    inChatCallBanner.classList.remove("active", "thorfhin-speaking");
+  }
+  if (composerCardEl) {
+    composerCardEl.classList.remove("is-in-call", "thorfhin-speaking");
+  }
+
+  addCallStatusMessage("Ended call with Thorfhin");
+}
+
+if (talkWithThorfhinBtn) talkWithThorfhinBtn.addEventListener("click", enterInChatCall);
+if (bannerEndCallBtn) bannerEndCallBtn.addEventListener("click", exitInChatCall);
+if (barEndCallBtn) barEndCallBtn.addEventListener("click", exitInChatCall);
+
+if (barToggleMicBtn) {
+  barToggleMicBtn.addEventListener("click", () => {
+    callMicMuted = !callMicMuted;
+    barToggleMicBtn.textContent = callMicMuted ? "🎙 Unmute Mic" : "🎙 Mute Mic";
+    if (callMicMuted) {
+      if (callRecognition) {
+        try { callRecognition.abort(); } catch (_) {}
+        try { callRecognition.stop(); } catch (_) {}
+      }
+      setCallOrbState("listening");
+    } else if (inVoiceCall) {
+      startCallRecognitionLoop();
+    }
+  });
+}
+
+if (barStopSpeakBtn) {
+  barStopSpeakBtn.addEventListener("click", () => {
+    stopSpeaking(true);
+    if (inVoiceCall && !callMicMuted) startCallRecognitionLoop();
+  });
+}
+
+/* Global Escape Handler: Stops Mic / Listening & Exits Active Call Immediately */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (inVoiceCall) {
+    e.preventDefault();
+    exitInChatCall();
+    return;
+  }
+  if (isInlineListening) {
+    e.preventDefault();
+    stopInlineVoiceListening(true);
+    if (input) input.focus();
+  }
+});
 
 /* Remove Netlify Badge if injected */
 const removeNetlifyBadge = () => {
@@ -2834,7 +4316,7 @@ if (document.body) {
   new MutationObserver(removeNetlifyBadge).observe(document.body, { childList: true, subtree: true });
 }
 
-/* Dynamic System Prompt Builder (Uses Nickname, Bio & Custom Instructions when signed in) */
+/* Dynamic System Prompt Builder */
 function buildSystemHistory() {
   const user = loadAccount();
   const settings = loadSettings();
@@ -2875,10 +4357,12 @@ function syncHistoryFromChat(chat) {
   history = buildSystemHistory();
   if (!chat || !Array.isArray(chat.messages)) return;
   chat.messages.forEach((m) => {
-    history.push({
-      role: m.sender === "user" ? "user" : "model",
-      parts: [{ text: m.text || "" }]
-    });
+    if (m.sender === "user" || m.sender === "bot") {
+      history.push({
+        role: m.sender === "user" ? "user" : "model",
+        parts: [{ text: m.text || "" }]
+      });
+    }
   });
 }
 
@@ -2968,6 +4452,18 @@ async function copyImageToClipboard(imageUrl, btnEl) {
 }
 
 function addMessage(text, sender, imageUrl = null) {
+  if (sender === "status") {
+    if (stageEl) stageEl.classList.remove("is-empty");
+    const div = document.createElement("div");
+    div.className = "msg call-status-msg";
+    div.textContent = text;
+    if (messagesEl) {
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+    return div;
+  }
+
   if (stageEl) stageEl.classList.remove("is-empty");
   const div = document.createElement("div");
   div.className = "msg " + sender;
@@ -3003,6 +4499,23 @@ function addMessage(text, sender, imageUrl = null) {
         copyTextToClipboard(text, copyTextBtn);
       });
       actionsBar.appendChild(copyTextBtn);
+
+      const readAloudBtn = document.createElement("button");
+      readAloudBtn.type = "button";
+      readAloudBtn.className = "msg-action-btn";
+      readAloudBtn.setAttribute("aria-label", "Read aloud");
+      readAloudBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span>Read aloud</span>`;
+      readAloudBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        toggleReadAloud(text, readAloudBtn);
+      });
+      actionsBar.appendChild(readAloudBtn);
     }
 
     if (imageUrl) {
@@ -3161,7 +4674,7 @@ function renderSidebar() {
       {
         label: "Share conversation",
         action: () => {
-          const text = chat.messages.map((m) => `${m.sender.toUpperCase()}: ${m.text}`).join("\n\n");
+          const text = chat.messages.map((m) => `${m.sender.toUpperCase()}: ${m.text}`).join("\\n\\n");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text || chat.title);
           }
@@ -3251,14 +4764,13 @@ function renderMessages() {
 
 if (newChatBtn) newChatBtn.addEventListener("click", createNewChat);
 
-/* Clean up old legacy guest localStorage key if present */
 localStorage.removeItem("thorfhin_chats_v1");
 
 /* Initialize Session */
 renderAccountUI();
 loadChatsForCurrentSession();
 createNewChat();
-/* Populate prompt automatically when arriving from index.html (?prompt=...) */
+
 (function(){
   try{
     var params=new URLSearchParams(window.location.search||'');
@@ -3615,5 +5127,6 @@ if (form) {
   });
 }
 </script>
+
 </body>
 </html>
